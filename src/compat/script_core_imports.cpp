@@ -4,9 +4,12 @@
 #include "script_bridge.h"
 #include "script_decls.h"
 
+static_assert(cod2_abi_class<decltype(Com_BeginParseSession(std::declval<char const*>()))>() == 'v', "Com_BeginParseSession: return class differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "Com_BeginParseSession: parameter 0 differs from the engine");
 extern "C" decltype(Com_BeginParseSession(std::declval<char const*>())) cod2c_Com_BeginParseSession(char const* a0) __asm__(COD2_SYM("Com_BeginParseSession"));
 decltype(Com_BeginParseSession(std::declval<char const*>())) Com_BeginParseSession(char const* a0) { return cod2c_Com_BeginParseSession(a0); }
 
+static_assert(cod2_abi_class<decltype(Com_EndParseSession())>() == 'v', "Com_EndParseSession: return class differs from the engine");
 extern "C" decltype(Com_EndParseSession()) cod2c_Com_EndParseSession() __asm__(COD2_SYM("Com_EndParseSession"));
 decltype(Com_EndParseSession()) Com_EndParseSession() { return cod2c_Com_EndParseSession(); }
 
@@ -24,18 +27,28 @@ void Com_Error(errorParm_t code, const char *fmt, ...)
     __builtin_unreachable();
 }
 
-extern "C" decltype(Com_GetLastTokenPos()) cod2c_Com_GetLastTokenPos() __asm__(COD2_SYM("Com_GetLastTokenPos"));
-decltype(Com_GetLastTokenPos()) Com_GetLastTokenPos() { return cod2c_Com_GetLastTokenPos(); }
+static_assert(cod2_abi_class<decltype(Com_GetLastTokenPos())>() == 'i' || cod2_abi_class<decltype(Com_GetLastTokenPos())>() == 'v', "Com_GetLastTokenPos: return class differs from the engine");
+extern "C" cod2_abi_int<decltype(Com_GetLastTokenPos()), COD2_ABI_PICK(4, 8)> cod2c_Com_GetLastTokenPos() __asm__(COD2_SYM("Com_GetLastTokenPos"));
+decltype(Com_GetLastTokenPos()) Com_GetLastTokenPos() { return (decltype(Com_GetLastTokenPos()))cod2c_Com_GetLastTokenPos(); }
 
-extern "C" decltype(Com_Parse(std::declval<char const**>())) cod2c_Com_Parse(char const** a0) __asm__(COD2_SYM("Com_Parse"));
-decltype(Com_Parse(std::declval<char const**>())) Com_Parse(char const** a0) { return cod2c_Com_Parse(a0); }
+static_assert(cod2_abi_class<decltype(Com_Parse(std::declval<char const**>()))>() == 'i' || cod2_abi_class<decltype(Com_Parse(std::declval<char const**>()))>() == 'v', "Com_Parse: return class differs from the engine");
+static_assert(cod2_abi_slot<char const**>() == COD2_ABI_PICK(4, 8), "Com_Parse: parameter 0 differs from the engine");
+extern "C" cod2_abi_int<decltype(Com_Parse(std::declval<char const**>())), COD2_ABI_PICK(4, 8)> cod2c_Com_Parse(char const** a0) __asm__(COD2_SYM("Com_Parse"));
+decltype(Com_Parse(std::declval<char const**>())) Com_Parse(char const** a0) { return (decltype(Com_Parse(std::declval<char const**>())))cod2c_Com_Parse(a0); }
 
-extern "C" decltype(Com_ParseOnLine(std::declval<char const**>())) cod2c_Com_ParseOnLine(char const** a0) __asm__(COD2_SYM("Com_ParseOnLine"));
-decltype(Com_ParseOnLine(std::declval<char const**>())) Com_ParseOnLine(char const** a0) { return cod2c_Com_ParseOnLine(a0); }
+static_assert(cod2_abi_class<decltype(Com_ParseOnLine(std::declval<char const**>()))>() == 'i' || cod2_abi_class<decltype(Com_ParseOnLine(std::declval<char const**>()))>() == 'v', "Com_ParseOnLine: return class differs from the engine");
+static_assert(cod2_abi_slot<char const**>() == COD2_ABI_PICK(4, 8), "Com_ParseOnLine: parameter 0 differs from the engine");
+extern "C" cod2_abi_int<decltype(Com_ParseOnLine(std::declval<char const**>())), COD2_ABI_PICK(4, 8)> cod2c_Com_ParseOnLine(char const** a0) __asm__(COD2_SYM("Com_ParseOnLine"));
+decltype(Com_ParseOnLine(std::declval<char const**>())) Com_ParseOnLine(char const** a0) { return (decltype(Com_ParseOnLine(std::declval<char const**>())))cod2c_Com_ParseOnLine(a0); }
 
+static_assert(cod2_abi_class<decltype(Com_PrintMessage(std::declval<conChannel_t>(), std::declval<char const*>()))>() == 'v', "Com_PrintMessage: return class differs from the engine");
+static_assert(cod2_abi_slot<conChannel_t>() == 4, "Com_PrintMessage: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "Com_PrintMessage: parameter 1 differs from the engine");
 extern "C" decltype(Com_PrintMessage(std::declval<conChannel_t>(), std::declval<char const*>())) cod2c_Com_PrintMessage(conChannel_t a0, char const* a1) __asm__(COD2_SYM("Com_PrintMessage"));
 decltype(Com_PrintMessage(std::declval<conChannel_t>(), std::declval<char const*>())) Com_PrintMessage(conChannel_t a0, char const* a1) { return cod2c_Com_PrintMessage(a0, a1); }
 
+static_assert(cod2_abi_class<decltype(Com_Printf(std::declval<char const*>()))>() == 'v', "Com_Printf: return class differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "Com_Printf: parameter 0 differs from the engine");
 extern "C" decltype(Com_Printf(std::declval<char const*>())) cod2c_Com_Printf(char const* a0, ...) __asm__(COD2_SYM("Com_Printf"));
 decltype(Com_Printf(std::declval<char const*>())) Com_Printf(char const* a0, ...)
 {
@@ -59,85 +72,158 @@ int Com_sprintf(char *dest, int size, const char *format, ...)
     return result;
 }
 
+static_assert(cod2_abi_class<decltype(FS_FCloseFile(std::declval<int>()))>() == 'v', "FS_FCloseFile: return class differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "FS_FCloseFile: parameter 0 differs from the engine");
 extern "C" decltype(FS_FCloseFile(std::declval<int>())) cod2c_FS_FCloseFile(int a0) __asm__(COD2_SYM("FS_FCloseFile"));
 decltype(FS_FCloseFile(std::declval<int>())) FS_FCloseFile(int a0) { return cod2c_FS_FCloseFile(a0); }
 
-extern "C" decltype(FS_FOpenFileByMode(std::declval<char const*>(), std::declval<int*>(), std::declval<fsMode_t>())) cod2c_FS_FOpenFileByMode(char const* a0, int* a1, fsMode_t a2) __asm__(COD2_SYM("FS_FOpenFileByMode"));
-decltype(FS_FOpenFileByMode(std::declval<char const*>(), std::declval<int*>(), std::declval<fsMode_t>())) FS_FOpenFileByMode(char const* a0, int* a1, fsMode_t a2) { return cod2c_FS_FOpenFileByMode(a0, a1, a2); }
+static_assert(cod2_abi_class<decltype(FS_FOpenFileByMode(std::declval<char const*>(), std::declval<int*>(), std::declval<fsMode_t>()))>() == 'i' || cod2_abi_class<decltype(FS_FOpenFileByMode(std::declval<char const*>(), std::declval<int*>(), std::declval<fsMode_t>()))>() == 'v', "FS_FOpenFileByMode: return class differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "FS_FOpenFileByMode: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<int*>() == COD2_ABI_PICK(4, 8), "FS_FOpenFileByMode: parameter 1 differs from the engine");
+static_assert(cod2_abi_slot<fsMode_t>() == 4, "FS_FOpenFileByMode: parameter 2 differs from the engine");
+extern "C" cod2_abi_int<decltype(FS_FOpenFileByMode(std::declval<char const*>(), std::declval<int*>(), std::declval<fsMode_t>())), 4> cod2c_FS_FOpenFileByMode(char const* a0, int* a1, fsMode_t a2) __asm__(COD2_SYM("FS_FOpenFileByMode"));
+decltype(FS_FOpenFileByMode(std::declval<char const*>(), std::declval<int*>(), std::declval<fsMode_t>())) FS_FOpenFileByMode(char const* a0, int* a1, fsMode_t a2) { return (decltype(FS_FOpenFileByMode(std::declval<char const*>(), std::declval<int*>(), std::declval<fsMode_t>())))cod2c_FS_FOpenFileByMode(a0, a1, a2); }
 
+static_assert(cod2_abi_class<decltype(FS_FreeFileList(std::declval<char**>()))>() == 'v', "FS_FreeFileList: return class differs from the engine");
+static_assert(cod2_abi_slot<char**>() == COD2_ABI_PICK(4, 8), "FS_FreeFileList: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "FS_FreeFileList: parameter 1 differs from the engine");
 extern "C" decltype(FS_FreeFileList(std::declval<char**>())) cod2c_FS_FreeFileList(char** a0, int a1) __asm__(COD2_SYM("FS_FreeFileList"));
 decltype(FS_FreeFileList(std::declval<char**>())) FS_FreeFileList(char** a0) { return cod2c_FS_FreeFileList(a0, 10); }
 
-extern "C" decltype(FS_ListFiles(std::declval<char const*>(), std::declval<char const*>(), std::declval<FsListBehavior>(), std::declval<int*>())) cod2c_FS_ListFiles(char const* a0, char const* a1, FsListBehavior a2, int* a3, int a4) __asm__(COD2_SYM("FS_ListFiles"));
-decltype(FS_ListFiles(std::declval<char const*>(), std::declval<char const*>(), std::declval<FsListBehavior>(), std::declval<int*>())) FS_ListFiles(char const* a0, char const* a1, FsListBehavior a2, int* a3) { return cod2c_FS_ListFiles(a0, a1, a2, a3, 10); }
+static_assert(cod2_abi_class<decltype(FS_ListFiles(std::declval<char const*>(), std::declval<char const*>(), std::declval<FsListBehavior>(), std::declval<int*>()))>() == 'i' || cod2_abi_class<decltype(FS_ListFiles(std::declval<char const*>(), std::declval<char const*>(), std::declval<FsListBehavior>(), std::declval<int*>()))>() == 'v', "FS_ListFiles: return class differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "FS_ListFiles: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "FS_ListFiles: parameter 1 differs from the engine");
+static_assert(cod2_abi_slot<FsListBehavior>() == 4, "FS_ListFiles: parameter 2 differs from the engine");
+static_assert(cod2_abi_slot<int*>() == COD2_ABI_PICK(4, 8), "FS_ListFiles: parameter 3 differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "FS_ListFiles: parameter 4 differs from the engine");
+extern "C" cod2_abi_int<decltype(FS_ListFiles(std::declval<char const*>(), std::declval<char const*>(), std::declval<FsListBehavior>(), std::declval<int*>())), COD2_ABI_PICK(4, 8)> cod2c_FS_ListFiles(char const* a0, char const* a1, FsListBehavior a2, int* a3, int a4) __asm__(COD2_SYM("FS_ListFiles"));
+decltype(FS_ListFiles(std::declval<char const*>(), std::declval<char const*>(), std::declval<FsListBehavior>(), std::declval<int*>())) FS_ListFiles(char const* a0, char const* a1, FsListBehavior a2, int* a3) { return (decltype(FS_ListFiles(std::declval<char const*>(), std::declval<char const*>(), std::declval<FsListBehavior>(), std::declval<int*>())))cod2c_FS_ListFiles(a0, a1, a2, a3, 10); }
 
-extern "C" decltype(FS_Read(std::declval<void*>(), std::declval<int>(), std::declval<int>())) cod2c_FS_Read(void* a0, int a1, int a2) __asm__(COD2_SYM("FS_Read"));
-decltype(FS_Read(std::declval<void*>(), std::declval<int>(), std::declval<int>())) FS_Read(void* a0, int a1, int a2) { return cod2c_FS_Read(a0, a1, a2); }
+static_assert(cod2_abi_class<decltype(FS_Read(std::declval<void*>(), std::declval<int>(), std::declval<int>()))>() == 'i' || cod2_abi_class<decltype(FS_Read(std::declval<void*>(), std::declval<int>(), std::declval<int>()))>() == 'v', "FS_Read: return class differs from the engine");
+static_assert(cod2_abi_slot<void*>() == COD2_ABI_PICK(4, 8), "FS_Read: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "FS_Read: parameter 1 differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "FS_Read: parameter 2 differs from the engine");
+extern "C" cod2_abi_int<decltype(FS_Read(std::declval<void*>(), std::declval<int>(), std::declval<int>())), 4> cod2c_FS_Read(void* a0, int a1, int a2) __asm__(COD2_SYM("FS_Read"));
+decltype(FS_Read(std::declval<void*>(), std::declval<int>(), std::declval<int>())) FS_Read(void* a0, int a1, int a2) { return (decltype(FS_Read(std::declval<void*>(), std::declval<int>(), std::declval<int>())))cod2c_FS_Read(a0, a1, a2); }
 
-extern "C" decltype(Hunk_AllocInternal(std::declval<int>())) cod2c_Hunk_AllocInternal(int a0) __asm__(COD2_SYM("Hunk_AllocInternal"));
-decltype(Hunk_AllocInternal(std::declval<int>())) Hunk_AllocInternal(int a0) { return cod2c_Hunk_AllocInternal(a0); }
+static_assert(cod2_abi_class<decltype(Hunk_AllocInternal(std::declval<int>()))>() == 'i' || cod2_abi_class<decltype(Hunk_AllocInternal(std::declval<int>()))>() == 'v', "Hunk_AllocInternal: return class differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "Hunk_AllocInternal: parameter 0 differs from the engine");
+extern "C" cod2_abi_int<decltype(Hunk_AllocInternal(std::declval<int>())), COD2_ABI_PICK(4, 8)> cod2c_Hunk_AllocInternal(int a0) __asm__(COD2_SYM("Hunk_AllocInternal"));
+decltype(Hunk_AllocInternal(std::declval<int>())) Hunk_AllocInternal(int a0) { return (decltype(Hunk_AllocInternal(std::declval<int>())))cod2c_Hunk_AllocInternal(a0); }
 
-extern "C" decltype(Hunk_AllocLowInternal(std::declval<int>())) cod2c_Hunk_AllocLowInternal(int a0) __asm__(COD2_SYM("Hunk_AllocLowInternal"));
-decltype(Hunk_AllocLowInternal(std::declval<int>())) Hunk_AllocLowInternal(int a0) { return cod2c_Hunk_AllocLowInternal(a0); }
+static_assert(cod2_abi_class<decltype(Hunk_AllocLowInternal(std::declval<int>()))>() == 'i' || cod2_abi_class<decltype(Hunk_AllocLowInternal(std::declval<int>()))>() == 'v', "Hunk_AllocLowInternal: return class differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "Hunk_AllocLowInternal: parameter 0 differs from the engine");
+extern "C" cod2_abi_int<decltype(Hunk_AllocLowInternal(std::declval<int>())), COD2_ABI_PICK(4, 8)> cod2c_Hunk_AllocLowInternal(int a0) __asm__(COD2_SYM("Hunk_AllocLowInternal"));
+decltype(Hunk_AllocLowInternal(std::declval<int>())) Hunk_AllocLowInternal(int a0) { return (decltype(Hunk_AllocLowInternal(std::declval<int>())))cod2c_Hunk_AllocLowInternal(a0); }
 
-extern "C" decltype(Hunk_AllocateTempMemoryHighInternal(std::declval<int>())) cod2c_Hunk_AllocateTempMemoryHighInternal(int a0) __asm__(COD2_SYM("Hunk_AllocateTempMemoryHighInternal"));
-decltype(Hunk_AllocateTempMemoryHighInternal(std::declval<int>())) Hunk_AllocateTempMemoryHighInternal(int a0) { return cod2c_Hunk_AllocateTempMemoryHighInternal(a0); }
+static_assert(cod2_abi_class<decltype(Hunk_AllocateTempMemoryHighInternal(std::declval<int>()))>() == 'i' || cod2_abi_class<decltype(Hunk_AllocateTempMemoryHighInternal(std::declval<int>()))>() == 'v', "Hunk_AllocateTempMemoryHighInternal: return class differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "Hunk_AllocateTempMemoryHighInternal: parameter 0 differs from the engine");
+extern "C" cod2_abi_int<decltype(Hunk_AllocateTempMemoryHighInternal(std::declval<int>())), COD2_ABI_PICK(4, 8)> cod2c_Hunk_AllocateTempMemoryHighInternal(int a0) __asm__(COD2_SYM("Hunk_AllocateTempMemoryHighInternal"));
+decltype(Hunk_AllocateTempMemoryHighInternal(std::declval<int>())) Hunk_AllocateTempMemoryHighInternal(int a0) { return (decltype(Hunk_AllocateTempMemoryHighInternal(std::declval<int>())))cod2c_Hunk_AllocateTempMemoryHighInternal(a0); }
 
+static_assert(cod2_abi_class<decltype(Hunk_ClearHigh(std::declval<int>()))>() == 'v', "Hunk_ClearHigh: return class differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "Hunk_ClearHigh: parameter 0 differs from the engine");
 extern "C" decltype(Hunk_ClearHigh(std::declval<int>())) cod2c_Hunk_ClearHigh(int a0) __asm__(COD2_SYM("Hunk_ClearHigh"));
 decltype(Hunk_ClearHigh(std::declval<int>())) Hunk_ClearHigh(int a0) { return cod2c_Hunk_ClearHigh(a0); }
 
+static_assert(cod2_abi_class<decltype(Hunk_ClearTempMemoryHighInternal())>() == 'v', "Hunk_ClearTempMemoryHighInternal: return class differs from the engine");
 extern "C" decltype(Hunk_ClearTempMemoryHighInternal()) cod2c_Hunk_ClearTempMemoryHighInternal() __asm__(COD2_SYM("Hunk_ClearTempMemoryHigh"));
 decltype(Hunk_ClearTempMemoryHighInternal()) Hunk_ClearTempMemoryHighInternal() { return cod2c_Hunk_ClearTempMemoryHighInternal(); }
 
+static_assert(cod2_abi_class<decltype(Hunk_ConvertTempToPermLowInternal())>() == 'v', "Hunk_ConvertTempToPermLowInternal: return class differs from the engine");
 extern "C" decltype(Hunk_ConvertTempToPermLowInternal()) cod2c_Hunk_ConvertTempToPermLowInternal() __asm__(COD2_SYM("Hunk_ConvertTempToPermLowInternal"));
 decltype(Hunk_ConvertTempToPermLowInternal()) Hunk_ConvertTempToPermLowInternal() { return cod2c_Hunk_ConvertTempToPermLowInternal(); }
 
-extern "C" decltype(Hunk_ReallocateTempMemoryInternal(std::declval<int>())) cod2c_Hunk_ReallocateTempMemoryInternal(int a0) __asm__(COD2_SYM("Hunk_ReallocateTempMemoryInternal"));
-decltype(Hunk_ReallocateTempMemoryInternal(std::declval<int>())) Hunk_ReallocateTempMemoryInternal(int a0) { return cod2c_Hunk_ReallocateTempMemoryInternal(a0); }
+static_assert(cod2_abi_class<decltype(Hunk_ReallocateTempMemoryInternal(std::declval<int>()))>() == 'i' || cod2_abi_class<decltype(Hunk_ReallocateTempMemoryInternal(std::declval<int>()))>() == 'v', "Hunk_ReallocateTempMemoryInternal: return class differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "Hunk_ReallocateTempMemoryInternal: parameter 0 differs from the engine");
+extern "C" cod2_abi_int<decltype(Hunk_ReallocateTempMemoryInternal(std::declval<int>())), COD2_ABI_PICK(4, 8)> cod2c_Hunk_ReallocateTempMemoryInternal(int a0) __asm__(COD2_SYM("Hunk_ReallocateTempMemoryInternal"));
+decltype(Hunk_ReallocateTempMemoryInternal(std::declval<int>())) Hunk_ReallocateTempMemoryInternal(int a0) { return (decltype(Hunk_ReallocateTempMemoryInternal(std::declval<int>())))cod2c_Hunk_ReallocateTempMemoryInternal(a0); }
 
-extern "C" decltype(Hunk_SetMark()) cod2c_Hunk_SetMark() __asm__(COD2_SYM("Hunk_SetMark"));
-decltype(Hunk_SetMark()) Hunk_SetMark() { return cod2c_Hunk_SetMark(); }
+static_assert(cod2_abi_class<decltype(Hunk_SetMark())>() == 'i' || cod2_abi_class<decltype(Hunk_SetMark())>() == 'v', "Hunk_SetMark: return class differs from the engine");
+extern "C" cod2_abi_int<decltype(Hunk_SetMark()), 4> cod2c_Hunk_SetMark() __asm__(COD2_SYM("Hunk_SetMark"));
+decltype(Hunk_SetMark()) Hunk_SetMark() { return (decltype(Hunk_SetMark()))cod2c_Hunk_SetMark(); }
 
-extern "C" decltype(I_stricmp(std::declval<char const*>(), std::declval<char const*>())) cod2c_I_stricmp(char const* a0, char const* a1) __asm__(COD2_SYM("I_stricmp"));
-decltype(I_stricmp(std::declval<char const*>(), std::declval<char const*>())) I_stricmp(char const* a0, char const* a1) { return cod2c_I_stricmp(a0, a1); }
+static_assert(cod2_abi_class<decltype(I_stricmp(std::declval<char const*>(), std::declval<char const*>()))>() == 'i' || cod2_abi_class<decltype(I_stricmp(std::declval<char const*>(), std::declval<char const*>()))>() == 'v', "I_stricmp: return class differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "I_stricmp: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "I_stricmp: parameter 1 differs from the engine");
+extern "C" cod2_abi_int<decltype(I_stricmp(std::declval<char const*>(), std::declval<char const*>())), 4> cod2c_I_stricmp(char const* a0, char const* a1) __asm__(COD2_SYM("I_stricmp"));
+decltype(I_stricmp(std::declval<char const*>(), std::declval<char const*>())) I_stricmp(char const* a0, char const* a1) { return (decltype(I_stricmp(std::declval<char const*>(), std::declval<char const*>())))cod2c_I_stricmp(a0, a1); }
 
+static_assert(cod2_abi_class<decltype(I_strncpyz(std::declval<char*>(), std::declval<char const*>(), std::declval<int>()))>() == 'v', "I_strncpyz: return class differs from the engine");
+static_assert(cod2_abi_slot<char*>() == COD2_ABI_PICK(4, 8), "I_strncpyz: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "I_strncpyz: parameter 1 differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "I_strncpyz: parameter 2 differs from the engine");
 extern "C" decltype(I_strncpyz(std::declval<char*>(), std::declval<char const*>(), std::declval<int>())) cod2c_I_strncpyz(char* a0, char const* a1, int a2) __asm__(COD2_SYM("I_strncpyz"));
 decltype(I_strncpyz(std::declval<char*>(), std::declval<char const*>(), std::declval<int>())) I_strncpyz(char* a0, char const* a1, int a2) { return cod2c_I_strncpyz(a0, a1, a2); }
 
-extern "C" decltype(Sys_Milliseconds()) cod2c_Sys_Milliseconds() __asm__(COD2_SYM("Sys_Milliseconds"));
-decltype(Sys_Milliseconds()) Sys_Milliseconds() { return cod2c_Sys_Milliseconds(); }
+static_assert(cod2_abi_class<decltype(Sys_Milliseconds())>() == 'i' || cod2_abi_class<decltype(Sys_Milliseconds())>() == 'v', "Sys_Milliseconds: return class differs from the engine");
+extern "C" cod2_abi_int<decltype(Sys_Milliseconds()), 4> cod2c_Sys_Milliseconds() __asm__(COD2_SYM("Sys_Milliseconds"));
+decltype(Sys_Milliseconds()) Sys_Milliseconds() { return (decltype(Sys_Milliseconds()))cod2c_Sys_Milliseconds(); }
 
+static_assert(cod2_abi_class<decltype(XAnimBlend(std::declval<XAnim_s*>(), std::declval<unsigned int>(), std::declval<char const*>(), std::declval<unsigned int>(), std::declval<unsigned int>(), std::declval<unsigned int>()))>() == 'v', "XAnimBlend: return class differs from the engine");
+static_assert(cod2_abi_slot<XAnim_s*>() == COD2_ABI_PICK(4, 8), "XAnimBlend: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<unsigned int>() == 4, "XAnimBlend: parameter 1 differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "XAnimBlend: parameter 2 differs from the engine");
+static_assert(cod2_abi_slot<unsigned int>() == 4, "XAnimBlend: parameter 3 differs from the engine");
+static_assert(cod2_abi_slot<unsigned int>() == 4, "XAnimBlend: parameter 4 differs from the engine");
+static_assert(cod2_abi_slot<unsigned int>() == 4, "XAnimBlend: parameter 5 differs from the engine");
 extern "C" decltype(XAnimBlend(std::declval<XAnim_s*>(), std::declval<unsigned int>(), std::declval<char const*>(), std::declval<unsigned int>(), std::declval<unsigned int>(), std::declval<unsigned int>())) cod2c_XAnimBlend(XAnim_s* a0, unsigned int a1, char const* a2, unsigned int a3, unsigned int a4, unsigned int a5) __asm__(COD2_SYM("XAnimBlend"));
 decltype(XAnimBlend(std::declval<XAnim_s*>(), std::declval<unsigned int>(), std::declval<char const*>(), std::declval<unsigned int>(), std::declval<unsigned int>(), std::declval<unsigned int>())) XAnimBlend(XAnim_s* a0, unsigned int a1, char const* a2, unsigned int a3, unsigned int a4, unsigned int a5) { return cod2c_XAnimBlend(a0, a1, a2, a3, a4, a5); }
 
+static_assert(cod2_abi_class<decltype(XAnimCreate(std::declval<XAnim_s*>(), std::declval<unsigned int>(), std::declval<char const*>()))>() == 'v', "XAnimCreate: return class differs from the engine");
+static_assert(cod2_abi_slot<XAnim_s*>() == COD2_ABI_PICK(4, 8), "XAnimCreate: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<unsigned int>() == 4, "XAnimCreate: parameter 1 differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "XAnimCreate: parameter 2 differs from the engine");
 extern "C" decltype(XAnimCreate(std::declval<XAnim_s*>(), std::declval<unsigned int>(), std::declval<char const*>())) cod2c_XAnimCreate(XAnim_s* a0, unsigned int a1, char const* a2) __asm__(COD2_SYM("XAnimCreate"));
 decltype(XAnimCreate(std::declval<XAnim_s*>(), std::declval<unsigned int>(), std::declval<char const*>())) XAnimCreate(XAnim_s* a0, unsigned int a1, char const* a2) { return cod2c_XAnimCreate(a0, a1, a2); }
 
-extern "C" decltype(XAnimCreateAnims(std::declval<char const*>(), std::declval<int>(), std::declval<void* (*)(int)>())) cod2c_XAnimCreateAnims(char const* a0, int a1, void* (*a2)(int)) __asm__(COD2_SYM("XAnimCreateAnims"));
-decltype(XAnimCreateAnims(std::declval<char const*>(), std::declval<int>(), std::declval<void* (*)(int)>())) XAnimCreateAnims(char const* a0, int a1, void* (*a2)(int)) { return cod2c_XAnimCreateAnims(a0, a1, a2); }
+static_assert(cod2_abi_class<decltype(XAnimCreateAnims(std::declval<char const*>(), std::declval<int>(), std::declval<void* (*)(int)>()))>() == 'i' || cod2_abi_class<decltype(XAnimCreateAnims(std::declval<char const*>(), std::declval<int>(), std::declval<void* (*)(int)>()))>() == 'v', "XAnimCreateAnims: return class differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "XAnimCreateAnims: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "XAnimCreateAnims: parameter 1 differs from the engine");
+static_assert(cod2_abi_slot<void* (*)(int)>() == COD2_ABI_PICK(4, 8), "XAnimCreateAnims: parameter 2 differs from the engine");
+extern "C" cod2_abi_int<decltype(XAnimCreateAnims(std::declval<char const*>(), std::declval<int>(), std::declval<void* (*)(int)>())), COD2_ABI_PICK(4, 8)> cod2c_XAnimCreateAnims(char const* a0, int a1, void* (*a2)(int)) __asm__(COD2_SYM("XAnimCreateAnims"));
+decltype(XAnimCreateAnims(std::declval<char const*>(), std::declval<int>(), std::declval<void* (*)(int)>())) XAnimCreateAnims(char const* a0, int a1, void* (*a2)(int)) { return (decltype(XAnimCreateAnims(std::declval<char const*>(), std::declval<int>(), std::declval<void* (*)(int)>())))cod2c_XAnimCreateAnims(a0, a1, a2); }
 
-extern "C" decltype(XAnimGetAnimDebugName(std::declval<XAnim_s const*>(), std::declval<unsigned int>())) cod2c_XAnimGetAnimDebugName(XAnim_s const* a0, unsigned int a1) __asm__(COD2_SYM("XAnimGetAnimDebugName"));
-decltype(XAnimGetAnimDebugName(std::declval<XAnim_s const*>(), std::declval<unsigned int>())) XAnimGetAnimDebugName(XAnim_s const* a0, unsigned int a1) { return cod2c_XAnimGetAnimDebugName(a0, a1); }
+static_assert(cod2_abi_class<decltype(XAnimGetAnimDebugName(std::declval<XAnim_s const*>(), std::declval<unsigned int>()))>() == 'i' || cod2_abi_class<decltype(XAnimGetAnimDebugName(std::declval<XAnim_s const*>(), std::declval<unsigned int>()))>() == 'v', "XAnimGetAnimDebugName: return class differs from the engine");
+static_assert(cod2_abi_slot<XAnim_s const*>() == COD2_ABI_PICK(4, 8), "XAnimGetAnimDebugName: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<unsigned int>() == 4, "XAnimGetAnimDebugName: parameter 1 differs from the engine");
+extern "C" cod2_abi_int<decltype(XAnimGetAnimDebugName(std::declval<XAnim_s const*>(), std::declval<unsigned int>())), COD2_ABI_PICK(4, 8)> cod2c_XAnimGetAnimDebugName(XAnim_s const* a0, unsigned int a1) __asm__(COD2_SYM("XAnimGetAnimDebugName"));
+decltype(XAnimGetAnimDebugName(std::declval<XAnim_s const*>(), std::declval<unsigned int>())) XAnimGetAnimDebugName(XAnim_s const* a0, unsigned int a1) { return (decltype(XAnimGetAnimDebugName(std::declval<XAnim_s const*>(), std::declval<unsigned int>())))cod2c_XAnimGetAnimDebugName(a0, a1); }
 
-extern "C" decltype(XAnimGetAnimTreeDebugName(std::declval<XAnim_s const*>())) cod2c_XAnimGetAnimTreeDebugName(XAnim_s const* a0) __asm__(COD2_SYM("XAnimGetAnimTreeDebugName"));
-decltype(XAnimGetAnimTreeDebugName(std::declval<XAnim_s const*>())) XAnimGetAnimTreeDebugName(XAnim_s const* a0) { return cod2c_XAnimGetAnimTreeDebugName(a0); }
+static_assert(cod2_abi_class<decltype(XAnimGetAnimTreeDebugName(std::declval<XAnim_s const*>()))>() == 'i' || cod2_abi_class<decltype(XAnimGetAnimTreeDebugName(std::declval<XAnim_s const*>()))>() == 'v', "XAnimGetAnimTreeDebugName: return class differs from the engine");
+static_assert(cod2_abi_slot<XAnim_s const*>() == COD2_ABI_PICK(4, 8), "XAnimGetAnimTreeDebugName: parameter 0 differs from the engine");
+extern "C" cod2_abi_int<decltype(XAnimGetAnimTreeDebugName(std::declval<XAnim_s const*>())), COD2_ABI_PICK(4, 8)> cod2c_XAnimGetAnimTreeDebugName(XAnim_s const* a0) __asm__(COD2_SYM("XAnimGetAnimTreeDebugName"));
+decltype(XAnimGetAnimTreeDebugName(std::declval<XAnim_s const*>())) XAnimGetAnimTreeDebugName(XAnim_s const* a0) { return (decltype(XAnimGetAnimTreeDebugName(std::declval<XAnim_s const*>())))cod2c_XAnimGetAnimTreeDebugName(a0); }
 
-extern "C" decltype(XAnimGetAnims(std::declval<XAnimTree_s const*>())) cod2c_XAnimGetAnims(XAnimTree_s const* a0) __asm__(COD2_SYM("XAnimGetAnims"));
-decltype(XAnimGetAnims(std::declval<XAnimTree_s const*>())) XAnimGetAnims(XAnimTree_s const* a0) { return cod2c_XAnimGetAnims(a0); }
+static_assert(cod2_abi_class<decltype(XAnimGetAnims(std::declval<XAnimTree_s const*>()))>() == 'i' || cod2_abi_class<decltype(XAnimGetAnims(std::declval<XAnimTree_s const*>()))>() == 'v', "XAnimGetAnims: return class differs from the engine");
+static_assert(cod2_abi_slot<XAnimTree_s const*>() == COD2_ABI_PICK(4, 8), "XAnimGetAnims: parameter 0 differs from the engine");
+extern "C" cod2_abi_int<decltype(XAnimGetAnims(std::declval<XAnimTree_s const*>())), COD2_ABI_PICK(4, 8)> cod2c_XAnimGetAnims(XAnimTree_s const* a0) __asm__(COD2_SYM("XAnimGetAnims"));
+decltype(XAnimGetAnims(std::declval<XAnimTree_s const*>())) XAnimGetAnims(XAnimTree_s const* a0) { return (decltype(XAnimGetAnims(std::declval<XAnimTree_s const*>())))cod2c_XAnimGetAnims(a0); }
 
-extern "C" decltype(XAnimPrecache(std::declval<char const*>(), std::declval<void* (*)(int)>())) cod2c_XAnimPrecache(char const* a0, void* (*a1)(int)) __asm__(COD2_SYM("XAnimPrecache"));
-decltype(XAnimPrecache(std::declval<char const*>(), std::declval<void* (*)(int)>())) XAnimPrecache(char const* a0, void* (*a1)(int)) { return cod2c_XAnimPrecache(a0, a1); }
+static_assert(cod2_abi_class<decltype(XAnimPrecache(std::declval<char const*>(), std::declval<void* (*)(int)>()))>() == 'i' || cod2_abi_class<decltype(XAnimPrecache(std::declval<char const*>(), std::declval<void* (*)(int)>()))>() == 'v', "XAnimPrecache: return class differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "XAnimPrecache: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<void* (*)(int)>() == COD2_ABI_PICK(4, 8), "XAnimPrecache: parameter 1 differs from the engine");
+extern "C" cod2_abi_int<decltype(XAnimPrecache(std::declval<char const*>(), std::declval<void* (*)(int)>())), COD2_ABI_PICK(4, 8)> cod2c_XAnimPrecache(char const* a0, void* (*a1)(int)) __asm__(COD2_SYM("XAnimPrecache"));
+decltype(XAnimPrecache(std::declval<char const*>(), std::declval<void* (*)(int)>())) XAnimPrecache(char const* a0, void* (*a1)(int)) { return (decltype(XAnimPrecache(std::declval<char const*>(), std::declval<void* (*)(int)>())))cod2c_XAnimPrecache(a0, a1); }
 
+static_assert(cod2_abi_class<decltype(XAnimSetupSyncNodes(std::declval<XAnim_s*>()))>() == 'v', "XAnimSetupSyncNodes: return class differs from the engine");
+static_assert(cod2_abi_slot<XAnim_s*>() == COD2_ABI_PICK(4, 8), "XAnimSetupSyncNodes: parameter 0 differs from the engine");
 extern "C" decltype(XAnimSetupSyncNodes(std::declval<XAnim_s*>())) cod2c_XAnimSetupSyncNodes(XAnim_s* a0) __asm__(COD2_SYM("XAnimSetupSyncNodes"));
 decltype(XAnimSetupSyncNodes(std::declval<XAnim_s*>())) XAnimSetupSyncNodes(XAnim_s* a0) { return cod2c_XAnimSetupSyncNodes(a0); }
 
+static_assert(cod2_abi_class<decltype(Z_FreeInternal(std::declval<void*>()))>() == 'v', "Z_FreeInternal: return class differs from the engine");
+static_assert(cod2_abi_slot<void*>() == COD2_ABI_PICK(4, 8), "Z_FreeInternal: parameter 0 differs from the engine");
 extern "C" decltype(Z_FreeInternal(std::declval<void*>())) cod2c_Z_FreeInternal(void* a0) __asm__(COD2_SYM("Z_FreeInternal"));
 decltype(Z_FreeInternal(std::declval<void*>())) Z_FreeInternal(void* a0) { return cod2c_Z_FreeInternal(a0); }
 
-extern "C" decltype(Z_MallocInternal(std::declval<int>())) cod2c_Z_MallocInternal(int a0) __asm__(COD2_SYM("Z_MallocInternal"));
-decltype(Z_MallocInternal(std::declval<int>())) Z_MallocInternal(int a0) { return cod2c_Z_MallocInternal(a0); }
+static_assert(cod2_abi_class<decltype(Z_MallocInternal(std::declval<int>()))>() == 'i' || cod2_abi_class<decltype(Z_MallocInternal(std::declval<int>()))>() == 'v', "Z_MallocInternal: return class differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "Z_MallocInternal: parameter 0 differs from the engine");
+extern "C" cod2_abi_int<decltype(Z_MallocInternal(std::declval<int>())), COD2_ABI_PICK(4, 8)> cod2c_Z_MallocInternal(int a0) __asm__(COD2_SYM("Z_MallocInternal"));
+decltype(Z_MallocInternal(std::declval<int>())) Z_MallocInternal(int a0) { return (decltype(Z_MallocInternal(std::declval<int>())))cod2c_Z_MallocInternal(a0); }
 
-extern "C" decltype(va(std::declval<char const*>())) cod2c_va(char const* a0, ...) __asm__(COD2_SYM("va"));
+static_assert(cod2_abi_class<decltype(va(std::declval<char const*>()))>() == 'i' || cod2_abi_class<decltype(va(std::declval<char const*>()))>() == 'v', "va: return class differs from the engine");
+static_assert(cod2_abi_slot<char const*>() == COD2_ABI_PICK(4, 8), "va: parameter 0 differs from the engine");
+extern "C" cod2_abi_int<decltype(va(std::declval<char const*>())), COD2_ABI_PICK(4, 8)> cod2c_va(char const* a0, ...) __asm__(COD2_SYM("va"));
 decltype(va(std::declval<char const*>())) va(char const* a0, ...)
 {
     char buf[4096];
@@ -145,5 +231,5 @@ decltype(va(std::declval<char const*>())) va(char const* a0, ...)
     va_start(ap, a0);
     vsnprintf(buf, sizeof(buf), a0, ap);
     va_end(ap);
-    return cod2c_va("%s", buf);
+    return (decltype(va(std::declval<char const*>())))cod2c_va("%s", buf);
 }

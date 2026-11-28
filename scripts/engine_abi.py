@@ -13,7 +13,10 @@ values a COD2_X64 build checks (pointers take 8 bytes).
 
 The engine's side is 1.3's, which does not change: the files were recorded
 with gdb from builds that still compiled the engine's own server (removed
-since) and are kept by hand now. scripts/gen_script_bridge.py turns each line
+since) and are kept by hand now; test/script_abi*.txt came from c0948e9^
+built with -DCOD2_PLUS_SCRIPT=OFF -DCOD2_CXX_ALL=OFF, which still had the
+engine's own VM (Scr_AddInt, Hunk_ClearHigh and Hunk_ClearTempMemoryHigh, whose
+types gdb did not read back, written from their definitions). scripts/gen_script_bridge.py turns each line
 into static_asserts against OpenCoD2-Plus Server's declarations and refuses a
 crossing that has no line, so a new crossing gets its line from the engine's
 declaration (and the 1.3 function it reconstructs).

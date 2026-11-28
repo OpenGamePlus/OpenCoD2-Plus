@@ -16,7 +16,8 @@ on OpenCoD2-Plus Server's server ([ADR 0004](adr/0004-client-local-games-on-cod2
 
 The ABI files hold the engine side's 1.3 ABI, kept by hand (format in
 `scripts/engine_abi.py`); they were recorded from a client still built with the
-engine's own server.
+engine's own server; `test/script_abi*.txt` from c0948e9^ built with
+`-DCOD2_PLUS_SCRIPT=OFF -DCOD2_CXX_ALL=OFF` (the engine's own VM, as C).
 
 ## Two bgames
 

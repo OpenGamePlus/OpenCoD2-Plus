@@ -97,9 +97,8 @@ endif()
 # games. Their LIBCOD blocks in the server, game, bgame, core and script VM
 # are compiled in with it.
 option(COD2_PLUS_LIBCOD "CoD2rev-Plus's libcod in the dedicated server and the client's local games" ON)
-if((WIN32 AND COD2_X64) OR EMSCRIPTEN)
-  # libcod keeps pointers in long (gsc_memory.cpp), 4 bytes on Win64; the web
-  # build has none of its threads, sockets and SQLite
+if(EMSCRIPTEN)
+  # the web build has none of libcod's threads, sockets and SQLite
   set(COD2_PLUS_LIBCOD OFF)
 endif()
 # the client too: then the script VM, which both share, has libcod's blocks;

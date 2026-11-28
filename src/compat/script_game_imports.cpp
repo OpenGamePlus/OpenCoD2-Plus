@@ -4,14 +4,28 @@
 #include "script_bridge.h"
 #include "script_decls.h"
 
-extern "C" decltype(Scr_GetFunction(std::declval<char const**>(), std::declval<int*>())) cod2c_Scr_GetFunction(char const** a0, int* a1) __asm__(COD2_SYM("Scr_GetFunction"));
-decltype(Scr_GetFunction(std::declval<char const**>(), std::declval<int*>())) Scr_GetFunction(char const** a0, int* a1) { return cod2c_Scr_GetFunction(a0, a1); }
+static_assert(cod2_abi_class<decltype(Scr_GetFunction(std::declval<char const**>(), std::declval<int*>()))>() == 'i' || cod2_abi_class<decltype(Scr_GetFunction(std::declval<char const**>(), std::declval<int*>()))>() == 'v', "Scr_GetFunction: return class differs from the engine");
+static_assert(cod2_abi_slot<char const**>() == COD2_ABI_PICK(4, 8), "Scr_GetFunction: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<int*>() == COD2_ABI_PICK(4, 8), "Scr_GetFunction: parameter 1 differs from the engine");
+extern "C" cod2_abi_int<decltype(Scr_GetFunction(std::declval<char const**>(), std::declval<int*>())), COD2_ABI_PICK(4, 8)> cod2c_Scr_GetFunction(char const** a0, int* a1) __asm__(COD2_SYM("Scr_GetFunction"));
+decltype(Scr_GetFunction(std::declval<char const**>(), std::declval<int*>())) Scr_GetFunction(char const** a0, int* a1) { return (decltype(Scr_GetFunction(std::declval<char const**>(), std::declval<int*>())))cod2c_Scr_GetFunction(a0, a1); }
 
-extern "C" decltype(Scr_GetMethod(std::declval<char const**>(), std::declval<int*>())) cod2c_Scr_GetMethod(char const** a0, int* a1) __asm__(COD2_SYM("Scr_GetMethod"));
-decltype(Scr_GetMethod(std::declval<char const**>(), std::declval<int*>())) Scr_GetMethod(char const** a0, int* a1) { return cod2c_Scr_GetMethod(a0, a1); }
+static_assert(cod2_abi_class<decltype(Scr_GetMethod(std::declval<char const**>(), std::declval<int*>()))>() == 'i' || cod2_abi_class<decltype(Scr_GetMethod(std::declval<char const**>(), std::declval<int*>()))>() == 'v', "Scr_GetMethod: return class differs from the engine");
+static_assert(cod2_abi_slot<char const**>() == COD2_ABI_PICK(4, 8), "Scr_GetMethod: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<int*>() == COD2_ABI_PICK(4, 8), "Scr_GetMethod: parameter 1 differs from the engine");
+extern "C" cod2_abi_int<decltype(Scr_GetMethod(std::declval<char const**>(), std::declval<int*>())), COD2_ABI_PICK(4, 8)> cod2c_Scr_GetMethod(char const** a0, int* a1) __asm__(COD2_SYM("Scr_GetMethod"));
+decltype(Scr_GetMethod(std::declval<char const**>(), std::declval<int*>())) Scr_GetMethod(char const** a0, int* a1) { return (decltype(Scr_GetMethod(std::declval<char const**>(), std::declval<int*>())))cod2c_Scr_GetMethod(a0, a1); }
 
+static_assert(cod2_abi_class<decltype(Scr_GetObjectField(std::declval<unsigned int>(), std::declval<int>(), std::declval<int>()))>() == 'v', "Scr_GetObjectField: return class differs from the engine");
+static_assert(cod2_abi_slot<unsigned int>() == 4, "Scr_GetObjectField: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "Scr_GetObjectField: parameter 1 differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "Scr_GetObjectField: parameter 2 differs from the engine");
 extern "C" decltype(Scr_GetObjectField(std::declval<unsigned int>(), std::declval<int>(), std::declval<int>())) cod2c_Scr_GetObjectField(unsigned int a0, int a1, int a2) __asm__(COD2_SYM("Scr_GetObjectField"));
 decltype(Scr_GetObjectField(std::declval<unsigned int>(), std::declval<int>(), std::declval<int>())) Scr_GetObjectField(unsigned int a0, int a1, int a2) { return cod2c_Scr_GetObjectField(a0, a1, a2); }
 
-extern "C" decltype(Scr_SetObjectField(std::declval<unsigned int>(), std::declval<int>(), std::declval<int>())) cod2c_Scr_SetObjectField(unsigned int a0, int a1, int a2) __asm__(COD2_SYM("Scr_SetObjectField"));
-decltype(Scr_SetObjectField(std::declval<unsigned int>(), std::declval<int>(), std::declval<int>())) Scr_SetObjectField(unsigned int a0, int a1, int a2) { return cod2c_Scr_SetObjectField(a0, a1, a2); }
+static_assert(cod2_abi_class<decltype(Scr_SetObjectField(std::declval<unsigned int>(), std::declval<int>(), std::declval<int>()))>() == 'i' || cod2_abi_class<decltype(Scr_SetObjectField(std::declval<unsigned int>(), std::declval<int>(), std::declval<int>()))>() == 'v', "Scr_SetObjectField: return class differs from the engine");
+static_assert(cod2_abi_slot<unsigned int>() == 4, "Scr_SetObjectField: parameter 0 differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "Scr_SetObjectField: parameter 1 differs from the engine");
+static_assert(cod2_abi_slot<int>() == 4, "Scr_SetObjectField: parameter 2 differs from the engine");
+extern "C" cod2_abi_int<decltype(Scr_SetObjectField(std::declval<unsigned int>(), std::declval<int>(), std::declval<int>())), 4> cod2c_Scr_SetObjectField(unsigned int a0, int a1, int a2) __asm__(COD2_SYM("Scr_SetObjectField"));
+decltype(Scr_SetObjectField(std::declval<unsigned int>(), std::declval<int>(), std::declval<int>())) Scr_SetObjectField(unsigned int a0, int a1, int a2) { return (decltype(Scr_SetObjectField(std::declval<unsigned int>(), std::declval<int>(), std::declval<int>())))cod2c_Scr_SetObjectField(a0, a1, a2); }

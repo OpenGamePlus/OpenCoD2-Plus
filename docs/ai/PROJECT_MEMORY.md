@@ -5,6 +5,12 @@ stage; never rewrite a past stage (correct it with a new one). Not a
 changelog: record what changed, why it mattered, what was rejected or left
 open. Template in [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md#memory-entry).
 
+## 2026-11-28 — vendored fixes at 4404579, script ABI, Win64 libcod
+
+- OpenCoD2-Plus Server 4404579 (branch `fix/vendored-debt`, with dev's 5b36b49..64f12d2): GSC int64 is `intptr_t`, `memory_int_set` writes 4 bytes, `OP_endswitch` skips a case table's real size (12 bytes a case on Win64), the playerstate's field count is checked and IPX keeps `ipx[9]`. So the Win64 client links libcod; its local game ran the server's `script_vm_test` mod under a 64-bit Wine (`switch 3321`, `memory 5 -1`), as did the Linux x64 client. The first Wine run printed one "potential infinite loop" during the load (the VM's 5 s budget), the next none. The debt's `stringed_hooks.cpp` overrun was the engine's file: the server's has no string copies.
+- `test/script_abi*.txt` recorded with gdb from c0948e9^ (the engine's own VM) built as C. The asserts found 5 exports the engine calls with 1.3's trailing argument (`Scr_AllocString`, `Scr_IsSystemActive` added to `EXPORT_TRAILING`; a call through another signature traps on wasm) and 13 indexes the VM takes as `unsigned long` where the engine passes 4 bytes on Linux x64 (SysV leaves the upper half undefined): the export thunk now takes them as `unsigned int`.
+- `msvc-client` failed in the E: copy for want of SDL's VC package (`third_party/SDL2-2.30.9`, put back from SDL's release). Open: the web build's 65 symbols are code under `#ifndef __EMSCRIPTEN__` in 12 engine files (`cg_main_mp.c` 727-1253 holds `CG_Init`), a port rather than a fix.
+
 ## 2026-11-15 — new identity and documentation site
 
 - New banner (night slate, brass, steel; Black Ops One/Oswald/Rajdhani with system fallbacks, since GitHub draws SVG in `<img>` without web fonts). `docs/icon.svg` is its badge and `src/win32/opencod2.ico` is rendered from it; the README badges take its brass `#c9a458`.

@@ -35,7 +35,7 @@ cod2rad/             upstream tool (not built by default)
 | `cod2_linux` | Linux 1.3/1.0 | works; real Direct3D 9 on DXVK native and vkd3d-shader (the game's shaders), the default ([ADR 0017](../architecture/adr/0017-dxvk-is-the-default-linux-client.md)) |
 | `cod2_linux` (GL) | Linux, `-DCOD2_LINUX_DXVK=OFF` | works; GL device (stand-in shaders) |
 | `cod2_linux` (x86_64) | Linux, `-DCOD2_X64=ON` | on DXVK like the 32-bit one ([ADR 0018](../architecture/adr/0018-the-x64-linux-client-on-dxvk.md)); loads and plays a map on OpenCoD2-Plus Server's VM and server; effects and world lighting equal the 32-bit client's (`fx_test.py`, screenshots) |
-| `cod2_win32.exe` (x86_64) | MinGW-w64, `cmake/toolchain-mingw64.cmake` | plays on real Windows, online and in local games; real Direct3D 9; no libcod; not yet equal to the 32-bit client |
+| `cod2_win32.exe` (x86_64) | MinGW-w64, `cmake/toolchain-mingw64.cmake` | plays on real Windows, online and in local games; real Direct3D 9; libcod in local games; not yet equal to the 32-bit client |
 | `cod2_win32.exe` | MinGW | works; real Direct3D 9; plays on public 1.3 servers |
 | `cod2_win32.exe` | MSVC ABI (clang, lld-link) | builds (`build_check.py msvc-client`); plays a local game on Windows (`msvc_run_test.py`); the bridge, libcod, sound (`src/snd_sdl`) and HTTP downloads (WinINet) as MinGW's |
 | `cod2` (web) | Emscripten (`third_party/emsdk`) | builds on the bridge (`build_check.py web`, no libcod); 65 symbols link undefined, `CG_Init` among them; not run in a browser |
@@ -72,6 +72,6 @@ Open items: [../roadmap/debt.md](../roadmap/debt.md).
 |---|---|
 | Vendored files and revision | `test/vendored_files.txt` |
 | Bridge surfaces | `test/script_interface.txt`, `test/server_interface.txt`, `test/client_server_interface.txt` |
-| Engine ABI | `test/server_abi.txt`, `test/client_server_abi.txt` |
+| Engine ABI | `test/server_abi.txt`, `test/client_server_abi.txt`, `test/script_abi.txt` (and their `_x64`) |
 | Sources OpenCoD2-Plus Server replaces | `test/plus_replaces.txt` |
 | Expected smoke failures | `test/smoke_expected_failures_118.txt`, `_115.txt`, `_wine.txt` |

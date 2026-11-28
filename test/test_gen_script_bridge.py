@@ -115,6 +115,19 @@ class Abi(unittest.TestCase):
         code = g.export_thunk('SV_IsLocalClient', ['int'], abi=('i', 4, [4], False))
         self.assertIn('extern "C" cod2_abi_int<decltype(SV_IsLocalClient(std::declval<int>())), 4> cod2x_SV_IsLocalClient(int a0)', code)
 
+    def test_export_trailing_args_counted(self):
+        # the engine's line has the trailing argument the thunk takes unnamed
+        code = g.export_thunk('Scr_IsSystemActive', [], abi=('i', 4, [4], False))
+        self.assertNotIn('parameters, the engine', code)
+        self.assertIn('static_assert(cod2_abi_slot<int>() == 4, "Scr_IsSystemActive: parameter 0', code)
+
+    def test_export_index_taken_as_engine_int(self):
+        # an unsigned long index the engine passes in 4 bytes on x64 is taken as unsigned int
+        abi = g.ArchAbi(('i', 4, [4], False), ('i', 4, [4], False))
+        code = g.export_thunk('Scr_GetInt', ['unsigned long'], abi=abi)
+        self.assertIn('cod2x_Scr_GetInt(unsigned int a0)', code)
+        self.assertIn('Scr_GetInt(std::declval<unsigned long>())', code)
+
     def test_x64_values_pick_by_architecture(self):
         # test/<module>_abi_x64.txt: a value the two architectures differ on is checked as COD2_ABI_PICK
         abi = g.ArchAbi(('v', 0, [4, 4], False), ('v', 0, [8, 4], False))

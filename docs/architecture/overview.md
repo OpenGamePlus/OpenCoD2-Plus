@@ -24,7 +24,7 @@ server; the engine's own platform files are listed in `test/plus_replaces.txt`.
 | Target | Engine | OpenCoD2-Plus Server | Bridge modules |
 |---|---|---|---|
 | `cod2_lnxded`, `cod2_win32_ded.exe` (dedicated) | only code it never runs (linked for symbols) + stubs | VM, server, game, bgame, core, xanim, libcod | `script`, `server` |
-| `cod2_linux`, `cod2_win32.exe`, `cod2` (web) (client) | everything | VM, server, game, bgame, collision, libcod but on Win64 and the web (local games, built with `LISTEN_SERVER`) | `script`, `client_server` |
+| `cod2_linux`, `cod2_win32.exe`, `cod2` (web) (client) | everything | VM, server, game, bgame, collision, libcod but on the web (local games, built with `LISTEN_SERVER`) | `script`, `client_server` |
 
 ## Main build switches (all options: root README)
 

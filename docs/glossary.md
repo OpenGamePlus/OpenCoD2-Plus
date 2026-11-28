@@ -8,7 +8,7 @@
 | blob | data reconstructed from the original binaries' sections (globals, tables, literals) | `src/blobs`, `build/native_gen`, `build/win_gen` |
 | bridge | generated C++ thunks between engine C names and OpenCoD2-Plus Server C++ names | `src/compat` |
 | export / import | a bridge function the engine calls and OpenCoD2-Plus Server serves / OpenCoD2-Plus Server calls and the engine serves | `test/*_interface.txt` |
-| ABI file | the engine's return class and parameter slots per function, checked by every thunk | `test/server_abi.txt`, `test/client_server_abi.txt` |
+| ABI file | the engine's return class and parameter slots per function, checked by every thunk | `test/server_abi.txt`, `test/client_server_abi.txt`, `test/script_abi.txt` |
 | OpenCoD2-Plus Server | C++ reconstruction of the CoD2 server (with libcod) vendored here; called CoD2rev-Plus until November 2026 (its ADR 0016), the name past memory stages and commits use | `test/vendored_files.txt` |
 | cgame | client game: HUD, entities, prediction, effects calls | `src/PC/cgame_mp` |
 | configstring | indexed string the server sends to clients (server info, players, models) | server command `d` |

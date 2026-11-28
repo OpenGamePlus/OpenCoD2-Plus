@@ -48,6 +48,8 @@ EXPORT_TRAILING = {
     'MT_Alloc': ['int'],            # type
     'SL_GetString_': ['int'],       # type
     'SL_GetStringOfLen': ['int'],   # type
+    'Scr_AllocString': ['int'],     # sys
+    'Scr_IsSystemActive': ['int'],  # sys
 }
 
 # Engine functions with another name in this repo.
@@ -546,16 +548,29 @@ def widened(abi, ret):
     return f'cod2_abi_int<{ret}, {abi[1]}>'
 
 
+def engine_params(params, abi):
+    """params as the engine passes them: an unsigned long CoD2rev-Plus takes where
+    the engine's x64 line has a 4-byte slot (an index, a count) is taken as
+    unsigned int, since SysV leaves the register's upper half undefined."""
+    x64 = abi[1] if isinstance(abi, ArchAbi) else None
+    if x64 is None or len(x64[2]) < len(fixed(params)):
+        return params
+    return ['unsigned int' if p in ('unsigned long', 'unsigned long int') and x64[2][i] == 4 else p
+            for i, p in enumerate(params)]
+
+
 def export_thunk(name, params, cfg=None, abi=None, target=None):
     """The C symbol name calling CoD2rev-Plus's target (name unless renamed)."""
     cfg = cfg or MODULES['script']
     target = target or name
-    sig = ', '.join([named(p, i) for i, p in enumerate(params)] + EXPORT_TRAILING.get(name, []))
+    passed = engine_params(params, abi)
+    sig = ', '.join([named(p, i) for i, p in enumerate(passed)] + EXPORT_TRAILING.get(name, []))
     args = ', '.join(f'a{i}' for i in range(len(fixed(params))))
     r = ret_type(target, params)
     guard = '' if name in cfg['struct_return_ok'] else \
         f'static_assert(cod2_bridge_returns_scalar<{r}>::value, "{name} returns a struct");\n'
-    guard += abi_asserts(name, params, abi, r, "the engine's 1.3 ABI")
+    # the engine passes the trailing arguments too, so its ABI counts them
+    guard += abi_asserts(name, passed + EXPORT_TRAILING.get(name, []), abi, r, "the engine's 1.3 ABI")
     w = widened(abi, r)
     if '...' in params:
         # the engine's arguments are formatted here and passed on as "%s", as
