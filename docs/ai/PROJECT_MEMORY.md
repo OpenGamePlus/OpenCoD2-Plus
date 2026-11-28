@@ -5,6 +5,11 @@ stage; never rewrite a past stage (correct it with a new one). Not a
 changelog: record what changed, why it mattered, what was rejected or left
 open. Template in [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md#memory-entry).
 
+## 2026-11-28 — HTTP downloads through Microsoft's WinINet
+
+- Win64 and Win32 clients (353d167, `d3d9`) against `cod2_win32_ded.exe`, all on Windows, the HTTP server in WSL, by a scratch script with `www_download_test.py`'s checks: whole (5 to 8 s), `sv_wwwDlDisconnected 1`, cut at half and 404. In all 8 runs the 3 MB `.iwd` arrived byte for byte, the client joined and kept running.
+- A cut or 404 falls back to the server's own UDP download, about 160 s for 3 MB here (over 4 minutes under Wine). Closes the debt entry: `CL_WWWDownload`'s size comparison catches the cut on Microsoft's WinINet too.
+
 ## 2026-11-28 — native Windows: Win64 client and the dedicated server
 
 - The maintainer ran the Win64 client at 353d167 on Windows (RTX 5080, `d3d12`): refreshed the list (125 listed), hosted a local game, joined an online server, quit; no crash report. The 32-bit client's fixes were not replayed on Windows.
