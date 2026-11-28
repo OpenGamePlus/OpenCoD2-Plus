@@ -5,6 +5,12 @@ stage; never rewrite a past stage (correct it with a new one). Not a
 changelog: record what changed, why it mattered, what was rejected or left
 open. Template in [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md#memory-entry).
 
+## 2026-11-28 — native Windows: Win64 client and the dedicated server
+
+- The maintainer ran the Win64 client at 353d167 on Windows (RTX 5080, `d3d12`): refreshed the list (125 listed), hosted a local game, joined an online server, quit; no crash report. The 32-bit client's fixes were not replayed on Windows.
+- `cod2_win32_ded.exe` (`mingw`, bound to 127.0.0.1) on Windows: `getinfo`, a wrong rcon password refused, `status`, `dvarlist` (10942 characters), `map_restart`, three map changes and `quit` (exit 0). No player joined it.
+- Open: the HTTP download, whole and cut, through Microsoft's WinINet.
+
 ## 2026-11-28 — Start New Server and the server list crashed the client
 
 - Native Windows run of 6412248. `StartServer`, `voteMap` and `voteTypeMap` (`ui_main_mp.c`) stepped 42 ints a map where `mapInfo` has 41 (1.3: `imul ecx,ecx,0xa4`, `0x534eb2`, `0x5353ea`), so map 4's name was its `typeBits`, -1, and `va` died in `strlen`; any map but the first was wrong. gdb reproduced it on Linux with `ui_currentNetMap 4`.
