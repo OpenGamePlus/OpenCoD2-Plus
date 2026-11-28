@@ -707,12 +707,12 @@ static void UI_SelectCurrentMap(void)
 
     visibleIndex = 0;
     for (i = 0; i < sharedUiInfo.mapCount; i++) {
-        byte *entry = (byte *)&sharedUiInfo + i * 0xa4;
+        mapInfo *entry = &sharedUiInfo.mapList[i];
 
-        if (!*(int *)(entry + 0x13f4))
+        if (!entry->active)
             continue;
 
-        if (I_stricmp(szMap, *(const char **)(entry + 0x1354)) == 0) {
+        if (I_stricmp(szMap, entry->mapName) == 0) {
             Menu_SetFeederSelection(&uiInfo->uiDC, 0, 4, visibleIndex, "createserver_maps");
             return;
         }
@@ -1047,13 +1047,12 @@ void UI_FeederSelection(float feederID, int index)
     if (feederID == 4.0f) {
 
         int mapVal = (ui_currentNetMap)->current.integer;
-        int offset = mapVal * 164;
-        int cinHandle = *(int *)((byte *)&sharedUiInfo + 4972 + offset);
+        int cinHandle = sharedUiInfo.mapList[mapVal].cinematic;
         int numMaps, visCount, actual, i;
 
         if (cinHandle >= 0) {
             CIN_StopCinematic(cinHandle);
-            *(int *)((byte *)&sharedUiInfo + 4960 + 12 + offset) = -1;
+            sharedUiInfo.mapList[mapVal].cinematic = -1;
         }
 
         numMaps = sharedUiInfo.mapCount;
@@ -1180,7 +1179,7 @@ static void UI_GetGameTypesList(void)
             } else {
 
                 int gt3 = sharedUiInfo.numGameTypes;
-                *(const char **)((byte *)&sharedUiInfo + 4432 + gt3 * 8) = *(const char **)((byte *)&sharedUiInfo + 4428 + gt3 * 8);
+                sharedUiInfo.gameTypes[gt3].gameTypeName = sharedUiInfo.gameTypes[gt3].gameType;
                 {
                     const char *displayName2 = sharedUiInfo.gameTypes[sharedUiInfo.numGameTypes].gameTypeName;
                     int nameIdx3 = sharedUiInfo.numJoinGameTypes;
@@ -2191,13 +2190,12 @@ static int UI_UpdateMapVisibility(int listIndex)
 {
     int numMaps = sharedUiInfo.mapCount;
     int i, visCount = 0;
-    byte *p = (byte *)&sharedUiInfo;
 
     for (i = 0; i < numMaps; i++) {
-        *(int *)(p + 0x13f4 + i * 0xa4) = 0;
-        if ((*(int *)(p + 0x1368 + i * 0xa4) >> listIndex) & 1) {
+        sharedUiInfo.mapList[i].active = 0;
+        if ((sharedUiInfo.mapList[i].typeBits >> listIndex) & 1) {
             visCount++;
-            *(int *)(p + 0x13f4 + i * 0xa4) = 1;
+            sharedUiInfo.mapList[i].active = 1;
         }
     }
     return visCount;
@@ -2207,15 +2205,13 @@ static void UI_SelectFirstVisibleMap(int currentMapIdx)
 {
     int numMaps = sharedUiInfo.mapCount;
     int i, firstVisible = -1;
-    byte *p = (byte *)&sharedUiInfo;
 
     if (currentMapIdx >= 0 && currentMapIdx < numMaps) {
-        int off = currentMapIdx * 0xa4;
-        if (*(int *)(p + 5108 + off) != 0) {
+        if (sharedUiInfo.mapList[currentMapIdx].active != 0) {
 
             int listIdx = 0;
             for (i = 0; i < numMaps; i++) {
-                if (*(int *)(p + 0x13f4 + i * 0xa4) != 0) {
+                if (sharedUiInfo.mapList[i].active != 0) {
                     if (i == currentMapIdx)
                         break;
                     listIdx++;
@@ -2235,7 +2231,7 @@ static void UI_SelectFirstVisibleMap(int currentMapIdx)
             firstVisible = 0;
         } else {
             for (i = 1; i < numMaps; i++) {
-                if (*(int *)(p + 0x1498 + (i - 1) * 0xa4) != 0) {
+                if (sharedUiInfo.mapList[i].active != 0) {
                     firstVisible = i;
                     break;
                 }
@@ -2404,11 +2400,11 @@ const char *UI_FeederItemText(float feederID, int index, int column, MaterialHan
             return "";
 
         for (i = 0; i < numMaps; i++) {
-            byte *entry = (byte *)&sharedUiInfo + i * 0xa4;
-            if (*(int *)(entry + 0x13f4)) {
+            mapInfo *entry = &sharedUiInfo.mapList[i];
+            if (entry->active) {
                 if (count == index) {
 
-                    return *(const char **)(entry + 0x1354);
+                    return entry->mapName;
                 }
                 count++;
             }
@@ -2470,9 +2466,9 @@ const char *UI_FeederItemText(float feederID, int index, int column, MaterialHan
                 if (numM <= 0)
                     return mapName;
                 for (mi = 0; mi < numM; mi++) {
-                    byte *entry = (byte *)&sharedUiInfo + mi * 0xa4;
-                    if (I_stricmp(mapName, *(const char **)(entry + 0x1358)) == 0) {
-                        return *(const char **)(entry + 0x1354);
+                    mapInfo *entry = &sharedUiInfo.mapList[mi];
+                    if (I_stricmp(mapName, entry->mapLoadName) == 0) {
+                        return entry->mapName;
                     }
                 }
                 return mapName;
@@ -2516,7 +2512,7 @@ const char *UI_FeederItemText(float feederID, int index, int column, MaterialHan
         if ((unsigned)column > 3)
             return "";
         {
-            const char *text = *(const char **)((byte *)&sharedUiInfo + 109864 + (column + index * 4) * 4);
+            const char *text = sharedUiInfo.serverStatusInfo.lines[index][column];
             if (text[0] == '@')
                 return UI_SafeTranslateString(text + 1);
             return text;
@@ -2531,10 +2527,10 @@ const char *UI_FeederItemText(float feederID, int index, int column, MaterialHan
         if (index < 0 || index >= sharedUiInfo.modCount)
             return "";
         {
-            const char *desc = *(const char **)((byte *)&sharedUiInfo + 25976 + index * 8);
+            const char *desc = sharedUiInfo.modList[index].modDescr;
             if (desc && desc[0] != '\0')
                 return desc;
-            return *(const char **)((byte *)&sharedUiInfo + 25972 + index * 8);
+            return sharedUiInfo.modList[index].modName;
         }
     } else if (feederID == 20.0f) {
 
@@ -2983,7 +2979,6 @@ static void BM_NOINLINE UI_BuildFindPlayerList(void)
     byte *serverAddr;
     byte *hostName;
     byte *hostName2;
-    byte *slotBase;
     int nextRefresh;
     const char *charset;
     int numResults;
@@ -2997,11 +2992,10 @@ static void BM_NOINLINE UI_BuildFindPlayerList(void)
     UI_UpdateServerCount();
 
     for (i = 0; i < 16; i++) {
-        slotBase = (byte *)&sharedUiInfo + i * 0x8c;
-        serverAddr = (byte *)&sharedUiInfo + 113140 + i * 0x8c;
-        hostName = (byte *)&sharedUiInfo + 113204 + i * 0x8c;
-        hostName2 = (byte *)&sharedUiInfo + 113204 + i * 0x8c;
-        pendingFlag = (int *)((byte *)&sharedUiInfo + 0x1ba7c + i * 0x8c);
+        serverAddr = (byte *)sharedUiInfo.pendingServerStatus.server[i].adrstr;
+        hostName = (byte *)sharedUiInfo.pendingServerStatus.server[i].name;
+        hostName2 = (byte *)sharedUiInfo.pendingServerStatus.server[i].name;
+        pendingFlag = (int *)&sharedUiInfo.pendingServerStatus.server[i].valid;
 
         if (!*pendingFlag) {
             UI_GetServerStatusInfo((const char *)serverAddr, 0);
@@ -3287,8 +3281,7 @@ void UI_RunMenuScript(const char **args)
                              sharedUiInfo.gameTypes[(ui_netGameType)->current.integer].gameType);
         {
             int mapIdx = (ui_currentNetMap)->current.integer;
-            int offset = mapIdx * 41 + mapIdx;
-            const char *mapName = *(const char **)((byte *)&sharedUiInfo.mapList[0].mapLoadName + offset * 4);
+            const char *mapName = sharedUiInfo.mapList[mapIdx].mapLoadName;
             Cbuf_ExecuteText(2, va("wait ; wait ; map %s\n", mapName));
         }
         return;
@@ -3370,7 +3363,7 @@ void UI_RunMenuScript(const char **args)
             int numGT = sharedUiInfo.numGameTypes;
             if (numGT > 0) {
                 for (i = 0; i < numGT; i++) {
-                    if (I_stricmp(curGameType, *(const char **)((byte *)&sharedUiInfo + 0x114c + i * 8)) == 0) {
+                    if (I_stricmp(curGameType, sharedUiInfo.gameTypes[i].gameType) == 0) {
                         Dvar_SetInt(ui_netGameType, i);
                         Dvar_SetString(ui_netGameTypeName, sharedUiInfo.gameTypes[i].gameType);
                         break;
@@ -3384,10 +3377,10 @@ void UI_RunMenuScript(const char **args)
             int numMaps = sharedUiInfo.mapCount;
             if (numMaps > 0) {
                 for (i = 0; i < numMaps; i++) {
-                    byte *entry = (byte *)&sharedUiInfo + i * 0xa4;
-                    *(int *)(entry + 0x13f4) = 0;
-                    if ((*(int *)(entry + 0x1368) >> gtIdx) & 1) {
-                        *(int *)(entry + 0x13f4) = 1;
+                    mapInfo *entry = &sharedUiInfo.mapList[i];
+                    entry->active = 0;
+                    if ((entry->typeBits >> gtIdx) & 1) {
+                        entry->active = 1;
                     }
                 }
             }
@@ -3427,10 +3420,10 @@ void UI_RunMenuScript(const char **args)
             modName = namePtr;
             modDesc = namePtr + nameLen;
 
-            *(const char **)((byte *)&sharedUiInfo + 25972 + modCount * 8) = String_Alloc(modName);
+            sharedUiInfo.modList[modCount].modName = String_Alloc(modName);
 
             modCount = sharedUiInfo.modCount;
-            *(const char **)((byte *)&sharedUiInfo + 25976 + modCount * 8) = String_Alloc(modDesc);
+            sharedUiInfo.modList[modCount].modDescr = String_Alloc(modDesc);
 
             for (descLen = 0; modDesc[descLen]; descLen++)
                 ;
@@ -3446,8 +3439,7 @@ void UI_RunMenuScript(const char **args)
 
     if (I_stricmp(name, "voteTypeMap") == 0) {
         int mapIdx = (ui_currentNetMap)->current.integer;
-        int offset = mapIdx * 41 + mapIdx;
-        const char *mapName = *(const char **)((byte *)&sharedUiInfo.mapList[0].mapLoadName + offset * 4);
+        const char *mapName = sharedUiInfo.mapList[mapIdx].mapLoadName;
         const char *gtName = sharedUiInfo.gameTypes[(ui_netGameType)->current.integer].gameType;
         Cbuf_ExecuteText(2, va("callvote typemap %s %s\n", gtName, mapName));
         return;
@@ -3458,8 +3450,7 @@ void UI_RunMenuScript(const char **args)
         if (mapIdx < 0 || mapIdx >= sharedUiInfo.mapCount)
             return;
         {
-            int offset = mapIdx * 41 + mapIdx;
-            const char *mapName = *(const char **)((byte *)&sharedUiInfo.mapList[0].mapLoadName + offset * 4);
+            const char *mapName = sharedUiInfo.mapList[mapIdx].mapLoadName;
             Cbuf_ExecuteText(2, va("callvote map %s\n", mapName));
         }
         return;
@@ -3694,7 +3685,7 @@ void UI_RunMenuScript(const char **args)
             }
             if (found < 0) {
                 found = -1;
-                sortedIdx = *(int *)((byte *)uiInfo + 0x388 - 4);
+                sortedIdx = uiInfo->playerProfileStatus.sortDir;
             }
 
             uiInfo->playerProfileCount -= 1;
@@ -3767,7 +3758,7 @@ void UI_RunMenuScript(const char **args)
                 *(end - 4) = '\0';
 
             I_strupr(filePtr);
-            *(const char **)((byte *)&sharedUiInfo + 0x677c + i * 4) = String_Alloc(filePtr);
+            sharedUiInfo.movieList[i] = String_Alloc(filePtr);
 
             filePtr = end + 1;
         }
@@ -3785,7 +3776,7 @@ void UI_RunMenuScript(const char **args)
 
     if (I_stricmp(name, "RunMod") == 0) {
         Dvar_SetStringByName("fs_game",
-                             *(const char **)((byte *)&sharedUiInfo + 25972 + sharedUiInfo.modIndex * 8));
+                             sharedUiInfo.modList[sharedUiInfo.modIndex].modName);
         Cbuf_ExecuteText(2, "vid_restart;");
         return;
     }
@@ -4135,11 +4126,11 @@ int UI_FeederCount(float feederID)
             return 0;
 
         for (i = 0; i < numMaps; i++) {
-            byte *entry = (byte *)&sharedUiInfo + i * 0xa4;
-            *(int *)(entry + 0x13f4) = 0;
-            if ((*(int *)(entry + 0x1368) >> gameType) & 1) {
+            mapInfo *entry = &sharedUiInfo.mapList[i];
+            entry->active = 0;
+            if ((entry->typeBits >> gameType) & 1) {
                 count++;
-                *(int *)(entry + 0x13f4) = 1;
+                entry->active = 1;
             }
         }
         return count;
@@ -4530,12 +4521,12 @@ static void UI_SelectCurrentMap(void)
 
     visibleIndex = 0;
     for (i = 0; i < numMaps; i++) {
-        byte *entry = (byte *)&sharedUiInfo + i * 0xa4;
+        mapInfo *entry = &sharedUiInfo.mapList[i];
 
-        if (!*(int *)(entry + 0x13f4))
+        if (!entry->active)
             continue;
 
-        if (I_stricmp(szMap, *(const char **)(entry + 0x1354)) == 0) {
+        if (I_stricmp(szMap, entry->mapName) == 0) {
             Menu_SetFeederSelection(&uiInfo->uiDC, 0, 4, visibleIndex, "createserver_maps");
             return;
         }
@@ -4713,13 +4704,12 @@ void UI_FeederSelection(float feederID, int index)
 {
     if (feederID == 4.0f) {
         int mapVal = (ui_currentNetMap)->current.integer;
-        int offset = mapVal * 164;
-        int cinHandle = *(int *)((byte *)&sharedUiInfo + 4972 + offset);
+        int cinHandle = sharedUiInfo.mapList[mapVal].cinematic;
         int numMaps, visCount, actual, i;
 
         if (cinHandle >= 0) {
             CIN_StopCinematic(cinHandle);
-            *(int *)((byte *)&sharedUiInfo + 4960 + 12 + offset) = -1;
+            sharedUiInfo.mapList[mapVal].cinematic = -1;
         }
 
         numMaps = sharedUiInfo.mapCount;
@@ -4786,7 +4776,7 @@ static void UI_GetGameTypesList(void)
     sharedUiInfo.numGameTypes = 0;
     sharedUiInfo.numJoinGameTypes = 0;
 
-    *(const char **)((byte *)&sharedUiInfo + 4688) = String_Alloc("All");
+    sharedUiInfo.joinGameTypes[0].gameType = String_Alloc("All");
     {
         int idx = sharedUiInfo.numJoinGameTypes;
         sharedUiInfo.joinGameTypes[idx].gameTypeName = "";
@@ -4840,7 +4830,7 @@ static void UI_GetGameTypesList(void)
                 }
             } else {
                 int gt3 = sharedUiInfo.numGameTypes;
-                *(const char **)((byte *)&sharedUiInfo + 4432 + gt3 * 8) = *(const char **)((byte *)&sharedUiInfo + 4428 + gt3 * 8);
+                sharedUiInfo.gameTypes[gt3].gameTypeName = sharedUiInfo.gameTypes[gt3].gameType;
                 {
                     const char *displayName2 = sharedUiInfo.gameTypes[sharedUiInfo.numGameTypes].gameTypeName;
                     int nameIdx3 = sharedUiInfo.numJoinGameTypes;
@@ -5273,11 +5263,11 @@ int UI_FeederCount(float feederID)
             return 0;
 
         for (i = 0; i < numMaps; i++) {
-            byte *entry = (byte *)&sharedUiInfo + i * 0xa4;
-            *(int *)(entry + 0x13f4) = 0;
-            if ((*(int *)(entry + 0x1368) >> gameType) & 1) {
+            mapInfo *entry = &sharedUiInfo.mapList[i];
+            entry->active = 0;
+            if ((entry->typeBits >> gameType) & 1) {
                 count++;
-                *(int *)(entry + 0x13f4) = 1;
+                entry->active = 1;
             }
         }
         return count;

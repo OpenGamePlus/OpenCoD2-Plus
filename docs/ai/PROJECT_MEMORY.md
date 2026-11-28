@@ -5,6 +5,12 @@ stage; never rewrite a past stage (correct it with a new one). Not a
 changelog: record what changed, why it mattered, what was rejected or left
 open. Template in [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md#memory-entry).
 
+## 2026-11-28 — Start New Server and the server list crashed the client
+
+- Native Windows run of 6412248. `StartServer`, `voteMap` and `voteTypeMap` (`ui_main_mp.c`) stepped 42 ints a map where `mapInfo` has 41 (1.3: `imul ecx,ecx,0xa4`, `0x534eb2`, `0x5353ea`), so map 4's name was its `typeBits`, -1, and `va` died in `strlen`; any map but the first was wrong. gdb reproduced it on Linux with `ui_currentNetMap 4`.
+- The same file read `sharedUiInfo` by x86 byte offset: the Win64 client died in `loadArenas` (opening the menu) and in `UI_FeederItemText` (the list's map column, on a refresh). All by field now, kept so by `test/test_ui_offsets.py`; left: `uiInfo + 0xc60`/`0x860` in the find-player search nothing starts (debt). Checked: gdb gives `map mp_carentan` on Linux x86 and x64, `createserver` opens on Windows (the old Win64 client crashes there), and Linux x64 drew a refreshed internet list (331 replies). The list was not refreshed on Windows here.
+- The crash handler's stack scan starts where `StackWalk64` stopped, past the frames that matter when the fault is in a DLL.
+
 ## 2026-11-28 — server audit at 21e37a0; Win64 view, cut downloads, bgame floats
 
 - OpenCoD2-Plus Server 21e37a0: a read-only audit of `src/server`, `src/game` and `src/libcod` found no remote packet that overruns; it fixed script arguments that did (`getSubStr`, `getArrayKeys`, `spectatorclient`, `openfile`/`fgetarg`), `json_load_async` printing from its thread, rcon replies short a character a packet and `wwwdl` from a player in the game. What it left is in the server's debt list. Its smoke test now waits for the flatline after SIGTERM: a regular heartbeat could come first.
