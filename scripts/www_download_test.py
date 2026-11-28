@@ -119,8 +119,9 @@ def main():
                                  '+set', 'net_port', str(port + 1), '+connect', f'127.0.0.1:{port}'], log, wine=wine)
                 procs.append(cl)
                 fetched = os.path.join(cli_home, MOD, IWD)
+                # the server's own (UDP) download after a cut takes over 4 minutes under Wine
                 got = wait_for(lambda: os.path.exists(fetched) and os.path.getsize(fetched) == os.path.getsize(served),
-                               240)
+                               900 if wine else 240)
                 if args.plus_server:
                     run.check('the Plus server sends the .iwd over HTTP',
                               bool(wait_for(lambda: f'www: 127.0.0.1 {MOD}/{IWD} {os.path.getsize(served)} bytes'

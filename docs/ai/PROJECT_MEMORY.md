@@ -5,6 +5,12 @@ stage; never rewrite a past stage (correct it with a new one). Not a
 changelog: record what changed, why it mattered, what was rejected or left
 open. Template in [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md#memory-entry).
 
+## 2026-11-28 — server audit at 21e37a0; Win64 view, cut downloads, bgame floats
+
+- OpenCoD2-Plus Server 21e37a0: a read-only audit of `src/server`, `src/game` and `src/libcod` found no remote packet that overruns; it fixed script arguments that did (`getSubStr`, `getArrayKeys`, `spectatorclient`, `openfile`/`fgetarg`), `json_load_async` printing from its thread, rcon replies short a character a packet and `wwwdl` from a player in the game. What it left is in the server's debt list. Its smoke test now waits for the flatline after SIGTERM: a regular heartbeat could come first.
+- The Win64 client under a 64-bit Wine draws `mp_toujane` at eye level as the 32-bit MinGW client under Wine (at most 13 per channel apart). `www_download_test.py --truncate --wine` passes on the 32-bit client with Wine's WinINet once it waits 900 s: the server's own download after the cut is slow under Wine. `win_wininet.c` takes an early close as a finished transfer, so the size comparison in `CL_WWWDownload` is what catches the cut.
+- 1.3's two bgame copies in `CoD2MP_s.exe` load 0.001, 0.4 and 0.65 only as floats, while `src/PC/bgame` keeps about 250 inexact double literals; changing them is left for a pass checked against the binary function by function (debt).
+
 ## 2026-11-28 — vendored fixes at 4404579, script ABI, Win64 libcod
 
 - OpenCoD2-Plus Server 4404579 (branch `fix/vendored-debt`, with dev's 5b36b49..64f12d2): GSC int64 is `intptr_t`, `memory_int_set` writes 4 bytes, `OP_endswitch` skips a case table's real size (12 bytes a case on Win64), the playerstate's field count is checked and IPX keeps `ipx[9]`. So the Win64 client links libcod; its local game ran the server's `script_vm_test` mod under a 64-bit Wine (`switch 3321`, `memory 5 -1`), as did the Linux x64 client. The first Wine run printed one "potential infinite loop" during the load (the VM's 5 s budget), the next none. The debt's `stringed_hooks.cpp` overrun was the engine's file: the server's has no string copies.
