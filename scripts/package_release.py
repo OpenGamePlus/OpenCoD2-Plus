@@ -165,7 +165,7 @@ def pack(package, build_dir, version, commit, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('packages', nargs='*', choices=list(PACKAGES), default=list(PACKAGES))
+    ap.add_argument('packages', nargs='*', choices=list(PACKAGES))  # none: all
     ap.add_argument('--out', default=os.path.join(ROOT, 'build', 'release'))
     args = ap.parse_args()
     if git('status', '--porcelain', '--untracked-files=no'):
@@ -174,7 +174,7 @@ def main():
     if not re.fullmatch(r'v\d+\.\d+\.\d+', version):
         print(f'warning: {version} is not a release tag', file=sys.stderr)
     os.makedirs(args.out, exist_ok=True)
-    paths = [pack(p, build(p), version, commit, args.out) for p in args.packages]
+    paths = [pack(p, build(p), version, commit, args.out) for p in args.packages or list(PACKAGES)]
     with open(os.path.join(args.out, 'SHA256SUMS'), 'w') as sums:
         for path in paths:
             sums.write(f'{hashlib.sha256(open(path, "rb").read()).hexdigest()}  {os.path.basename(path)}\n')
