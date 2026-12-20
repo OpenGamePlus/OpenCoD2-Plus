@@ -159,6 +159,7 @@ def pack(package, build_dir, version, commit, out):
             for f, data in files.items():
                 info = tarfile.TarInfo(f'{name}/{f}')
                 info.size, info.mode = len(data), 0o755 if f == binary else 0o644
+                info.mtime = int(git('show', '-s', '--format=%ct'))
                 t.addfile(info, io.BytesIO(data))
     return path
 
