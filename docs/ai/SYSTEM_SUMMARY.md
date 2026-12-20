@@ -1,12 +1,13 @@
 # System summary (live snapshot)
 
-Last updated: 2026-11-12. Update in the same commit as the change that makes
+Last updated: 2026-12-20. Update in the same commit as the change that makes
 a line wrong.
 
 ## Repository
 
 ```
 AGENTS.md            entry point for agents
+LICENSE              GNU AGPL-3.0, for the whole
 CMakeLists.txt       every build (Linux, MinGW, MSVC ABI, web, x64)
 cmake/               MinGW and MSVC-ABI (clang) toolchains
 docs/                documentation (this layer: docs/ai/)
@@ -52,6 +53,7 @@ cod2rad/             upstream tool (not built by default)
 | Sound | Our own SDL2 engine, `src/snd_sdl/`, behind the `AIL_*` calls, on Linux and Windows; `mss32.dll` is not used | [ADR 0012](../architecture/adr/0012-sound-engine-behind-the-ail-calls.md), [../architecture/client.md](../architecture/client.md#sound) |
 | Online play | CD key auth, HTTP downloads (curl on Linux, WinINet on Windows), a signed Plus ID at connect (`fs_homepath/plusid.key`, not on the web) | 1.3 servers; prediction measured against 1.3 on a modded server; hostile input bounded ([../architecture/client.md](../architecture/client.md#what-a-server-cannot-do)) |
 | Docs site | GitHub Pages from `docs/Doxyfile`, built by `.github/workflows/pages.yml` on every push to main | <https://opengameplus.github.io/OpenCoD2-Plus/> |
+| Releases | `scripts/package_release.py`: Windows client, Windows and Linux stock 1.3 dedicated servers, under AGPL-3.0 (`LICENSE`) | [../development/building.md](../development/building.md#releases) |
 
 Open items: [../roadmap/debt.md](../roadmap/debt.md).
 
@@ -62,6 +64,7 @@ Open items: [../roadmap/debt.md](../roadmap/debt.md).
 | Build + static checks | `python3 scripts/build_check.py all` |
 | Unit tests | `python3 -m unittest discover -s test` |
 | Docs check | `python3 scripts/check_docs.py` |
+| Release archives | `python3 scripts/package_release.py` |
 | Runtime tests | [../development/testing.md](../development/testing.md); `scripts/hostile_server_test.py` for malformed server input |
 | Regenerate bridge | `python3 scripts/gen_script_bridge.py --module <m>` |
 | Wine for the Windows client | `scripts/portable_wine.sh DIR` |

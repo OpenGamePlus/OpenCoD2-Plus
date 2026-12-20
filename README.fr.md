@@ -3,7 +3,7 @@
 <p align="center"><img src="docs/banner.svg" alt="OpenCoD2-Plus" width="100%"></p>
 
 ![Status: in development](https://img.shields.io/badge/status-in%20development-orange)
-![License: none yet](https://img.shields.io/badge/license-none%20yet-lightgrey)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 ![Platforms: Linux | Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey)
 ![Architectures: x86 | x64](https://img.shields.io/badge/arch-x86%20%7C%20x64-lightgrey)
 ![CoD2 1.0 | 1.3 | 1.3 Plus](https://img.shields.io/badge/CoD2-1.0%20%7C%201.3%20%7C%201.3%20Plus-c9a458)
@@ -48,7 +48,7 @@ C'est un fork de [opencod2/opencod2](https://github.com/opencod2/opencod2), où 
 
 ## Comment jouer
 
-Des versions prêtes à l'emploi seront publiées sur la page **Releases**. En attendant, compilez le client (voir [Compilation](#compilation)) et indiquez-lui votre dossier de Call of Duty 2, celui qui contient `main/` :
+Des versions prêtes à l'emploi sont sur la page [Releases](https://github.com/OpenGamePlus/OpenCoD2-Plus/releases) : le client Windows et les serveurs dédiés Windows et Linux. Lancez le client depuis votre dossier de Call of Duty 2, celui qui contient `main/`, ou indiquez-lui ce dossier ; sous Linux, il faut le compiler (voir [Compilation](#compilation)) :
 
 ```bat
 cod2_win32.exe +set fs_basepath "C:\path\to\CoD2" +connect IP:port
@@ -244,7 +244,7 @@ Les captures d'écran montrent du contenu de Call of Duty 2, propriété d'Activ
 
 ## Licence
 
-Pas encore, comme pour l'original. Le code de OpenCoD2-Plus Server présent ici (machine virtuelle de scripts, serveur, game, noyau, libcod et son mod de bots) est sous AGPL-3.0, et la licence de l'ensemble est en cours de discussion avec les auteurs d'origine. Les bibliothèques tierces gardent la leur : SQLite (domaine public), Mbed TLS (Apache-2.0, `src/libcod/mbedtls/LICENSE`), yyjson (MIT) et Speex (BSD, non compilé).
+OpenCoD2-Plus est distribué sous la GNU Affero General Public License v3.0 ([LICENSE](LICENSE)), la licence de OpenCoD2-Plus Server, dont il contient le code. Les bibliothèques tierces gardent la leur : SQLite (domaine public), Mbed TLS (Apache-2.0, `src/libcod/mbedtls/LICENSE`), yyjson et le code que libcod reprend de zk_libcod (MIT), Speex (BSD), libjpeg (IJG) et SDL2 (zlib) ; les archives de chaque release contiennent leurs avis dans `THIRD_PARTY.txt`.
 
 ## Crédits
 

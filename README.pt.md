@@ -3,7 +3,7 @@
 <p align="center"><img src="docs/banner.svg" alt="OpenCoD2-Plus" width="100%"></p>
 
 ![Status: in development](https://img.shields.io/badge/status-in%20development-orange)
-![License: none yet](https://img.shields.io/badge/license-none%20yet-lightgrey)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 ![Platforms: Linux | Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey)
 ![Architectures: x86 | x64](https://img.shields.io/badge/arch-x86%20%7C%20x64-lightgrey)
 ![CoD2 1.0 | 1.3 | 1.3 Plus](https://img.shields.io/badge/CoD2-1.0%20%7C%201.3%20%7C%201.3%20Plus-c9a458)
@@ -48,7 +48,7 @@
 
 ## Como jogar
 
-As compilações prontas a usar serão publicadas na página de **Releases**. Até lá, compile o cliente (ver [Compilar](#compilar)) e aponte-o para a sua pasta do Call of Duty 2, a que tem `main/`:
+As compilações prontas a usar estão na página de [Releases](https://github.com/OpenGamePlus/OpenCoD2-Plus/releases): o cliente de Windows e os servidores dedicados de Windows e Linux. Execute o cliente a partir da sua pasta do Call of Duty 2, a que tem `main/`, ou aponte-o para ela; no Linux é preciso compilá-lo (ver [Compilar](#compilar)):
 
 ```bat
 cod2_win32.exe +set fs_basepath "C:\path\to\CoD2" +connect IP:port
@@ -244,7 +244,7 @@ As capturas de ecrã mostram conteúdo de Call of Duty 2, propriedade da Activis
 
 ## Licença
 
-Ainda nenhuma, como no original. O código do OpenCoD2-Plus Server que está aqui (VM de scripts, servidor, game, núcleo, libcod e o seu mod de bots) é AGPL-3.0, e a licença do conjunto está a ser resolvida com os autores originais. As bibliotecas de terceiros mantêm as suas: SQLite (domínio público), Mbed TLS (Apache-2.0, `src/libcod/mbedtls/LICENSE`), yyjson (MIT) e Speex (BSD, não compilado).
+O OpenCoD2-Plus é distribuído sob a GNU Affero General Public License v3.0 ([LICENSE](LICENSE)), a licença do OpenCoD2-Plus Server, cujo código inclui. As bibliotecas de terceiros mantêm as suas: SQLite (domínio público), Mbed TLS (Apache-2.0, `src/libcod/mbedtls/LICENSE`), yyjson e o código que a libcod tira do zk_libcod (MIT), Speex (BSD), libjpeg (IJG) e SDL2 (zlib); os arquivos de cada release trazem os seus avisos em `THIRD_PARTY.txt`.
 
 ## Créditos
 

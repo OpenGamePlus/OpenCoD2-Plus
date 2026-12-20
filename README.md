@@ -3,7 +3,7 @@
 <p align="center"><img src="docs/banner.svg" alt="OpenCoD2-Plus" width="100%"></p>
 
 ![Status: in development](https://img.shields.io/badge/status-in%20development-orange)
-![License: none yet](https://img.shields.io/badge/license-none%20yet-lightgrey)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 ![Platforms: Linux | Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey)
 ![Architectures: x86 | x64](https://img.shields.io/badge/arch-x86%20%7C%20x64-lightgrey)
 ![CoD2 1.0 | 1.3 | 1.3 Plus](https://img.shields.io/badge/CoD2-1.0%20%7C%201.3%20%7C%201.3%20Plus-c9a458)
@@ -48,7 +48,7 @@ It is a fork of [opencod2/opencod2](https://github.com/opencod2/opencod2), where
 
 ## How to play
 
-Ready-to-run builds will be published on the **Releases** page. Until then, build the client (see [Building](#building)) and point it at your Call of Duty 2 folder, the one with `main/`:
+Ready-to-run builds are on the [Releases](https://github.com/OpenGamePlus/OpenCoD2-Plus/releases) page: the Windows client and the dedicated servers for Windows and Linux. Run the client from your Call of Duty 2 folder, the one with `main/`, or point it there; Linux players build it (see [Building](#building)):
 
 ```bat
 cod2_win32.exe +set fs_basepath "C:\path\to\CoD2" +connect IP:port
@@ -246,7 +246,7 @@ The screenshots show content of Call of Duty 2, property of Activision Publishin
 
 ## License
 
-None yet, as in the original. OpenCoD2-Plus Server's code here (script VM, server, game, core, libcod and its bots mod) is AGPL-3.0, and the license of the whole is being sorted out with the original authors. Third-party libraries keep theirs: SQLite (public domain), Mbed TLS (Apache-2.0, `src/libcod/mbedtls/LICENSE`), yyjson (MIT) and Speex (BSD, not built).
+OpenCoD2-Plus is licensed under the GNU Affero General Public License v3.0 ([LICENSE](LICENSE)), the license of OpenCoD2-Plus Server, whose code it carries. Third-party libraries keep theirs: SQLite (public domain), Mbed TLS (Apache-2.0, `src/libcod/mbedtls/LICENSE`), yyjson and the code libcod takes from zk_libcod (MIT), Speex (BSD), libjpeg (IJG) and SDL2 (zlib); the release archives carry their notices in `THIRD_PARTY.txt`.
 
 ## Credits
 

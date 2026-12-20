@@ -130,3 +130,17 @@ Build all three first, or the MinGW link may miss imports.
 `scripts/portable_wine.sh DIR` downloads a 32-bit Wine and its i386
 dependencies with `apt-get download` (no root) into `DIR` and writes
 `DIR/wine.sh`. `COD2_CONSOLE_STDOUT=1` copies the engine's console to stdout.
+
+## Releases
+
+`python3 scripts/package_release.py` builds the release archives from a clean
+tree into `build/release/`: `windows-client` (the `mingw-client` build, which
+speaks 1.3 Plus and plays stock 1.3), `windows-server` and `linux-server`
+(stock 1.3, `-DCOD2_PLUS_PROTOCOL=OFF`, so any 1.3 player can join). Each is
+built afresh in `build/release-<package>` and packed with `LICENSE`, a
+`THIRD_PARTY.txt` of the notices the binaries owe (the MIT notices are read
+from `src/libcod`) and a `README.txt`; `SHA256SUMS` lists the archives. Their
+version is `git describe --tags --always`, so tag the commit first (`v0.1.0`);
+the same string ends the `version` dvar and the crash report's build line.
+The Windows executables import only system DLLs and load d3dx9 at run time.
+The archives are built locally: the client's static SDL2 is not in git.

@@ -38,6 +38,7 @@ Live list. Remove an entry when it is fixed (and record the fix in
 | Decision | Waiting on |
 |---|---|
 | An OpenGL 4.5 Core device | a new device behind `IDirect3DDevice9`: the Mac port's is legacy GL. vkd3d-shader turned all 194 shader compilations of a `mp_toujane` load into SPIR-V, which needs `GL_ARB_gl_spirv`; its GLSL target is experimental and off by default |
+| Release archives built by CI | the static SDL2 the Windows client links is not in git; `scripts/package_release.py` runs locally |
 
 ## Deliberate simplifications
 

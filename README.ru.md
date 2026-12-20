@@ -3,7 +3,7 @@
 <p align="center"><img src="docs/banner.svg" alt="OpenCoD2-Plus" width="100%"></p>
 
 ![Status: in development](https://img.shields.io/badge/status-in%20development-orange)
-![License: none yet](https://img.shields.io/badge/license-none%20yet-lightgrey)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 ![Platforms: Linux | Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey)
 ![Architectures: x86 | x64](https://img.shields.io/badge/arch-x86%20%7C%20x64-lightgrey)
 ![CoD2 1.0 | 1.3 | 1.3 Plus](https://img.shields.io/badge/CoD2-1.0%20%7C%201.3%20%7C%201.3%20Plus-c9a458)
@@ -48,7 +48,7 @@
 
 ## Как играть
 
-Готовые к запуску сборки будут публиковаться на странице **Releases**. А пока соберите клиент (см. [Сборка](#сборка)) и укажите ему папку Call of Duty 2, ту, в которой есть `main/`:
+Готовые к запуску сборки находятся на странице [Releases](https://github.com/OpenGamePlus/OpenCoD2-Plus/releases): клиент для Windows и выделенные серверы для Windows и Linux. Запускайте клиент из папки Call of Duty 2, той, в которой есть `main/`, или укажите ему эту папку; под Linux его нужно собрать (см. [Сборка](#сборка)):
 
 ```bat
 cod2_win32.exe +set fs_basepath "C:\path\to\CoD2" +connect IP:port
@@ -244,7 +244,7 @@ python3 -m unittest discover -s test
 
 ## Лицензия
 
-Пока нет, как и у оригинала. Код OpenCoD2-Plus Server здесь (виртуальная машина скриптов, сервер, game, ядро, libcod и её мод ботов) распространяется под AGPL-3.0, а лицензия всего проекта согласовывается с авторами оригинала. Сторонние библиотеки сохраняют свои: SQLite (общественное достояние), Mbed TLS (Apache-2.0, `src/libcod/mbedtls/LICENSE`), yyjson (MIT) и Speex (BSD, не собирается).
+OpenCoD2-Plus распространяется под лицензией GNU Affero General Public License v3.0 ([LICENSE](LICENSE)) — лицензией OpenCoD2-Plus Server, код которого он содержит. Сторонние библиотеки сохраняют свои: SQLite (общественное достояние), Mbed TLS (Apache-2.0, `src/libcod/mbedtls/LICENSE`), yyjson и код, который libcod берёт из zk_libcod (MIT), Speex (BSD), libjpeg (IJG) и SDL2 (zlib); архивы каждого релиза содержат их уведомления в `THIRD_PARTY.txt`.
 
 ## Благодарности
 

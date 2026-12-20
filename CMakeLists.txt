@@ -45,8 +45,9 @@ set(CMAKE_C_STANDARD 99)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_EXTENSIONS ON)   # gnu++17: the C sources rely on GNU extensions
 
-# git short hash for the crash-reporter build stamp.
-execute_process(COMMAND git -C ${CMAKE_SOURCE_DIR} rev-parse --short HEAD
+# the release tag (v0.1.0, v0.1.0-3-gabc1234 after it, the bare hash before any tag)
+# for the version dvar and the crash report; read at configure time.
+execute_process(COMMAND git -C ${CMAKE_SOURCE_DIR} describe --tags --always --dirty
                 OUTPUT_VARIABLE COD2_GIT_HASH OUTPUT_STRIP_TRAILING_WHITESPACE
                 ERROR_QUIET)
 if(NOT COD2_GIT_HASH)
@@ -365,7 +366,7 @@ target_include_directories(cod2 PRIVATE
   ${COD2_SRC_DIR}/PC/speex ${COD2_SRC_DIR}/PC/zlib ${COD2_SRC_DIR}
   ${COD2_SRC_DIR}/headers ${CMAKE_SOURCE_DIR})
 target_compile_options(cod2 PRIVATE -w -O0 -gsource-map -flto -sUSE_SDL=2 ${COD2_WNO})   # the SDL2 port's headers
-set_source_files_properties(src/PC/qcommon/crash_handler.c PROPERTIES
+set_source_files_properties(src/PC/qcommon/crash_handler.c src/PC/qcommon/common.c PROPERTIES
   COMPILE_DEFINITIONS "COD2_GIT_HASH=\"${COD2_GIT_HASH}\"")
 
 set(WEB_LINK
@@ -571,7 +572,7 @@ if(NOT COD2_X64)
   endforeach()
 endif()
 
-set_source_files_properties(src/PC/qcommon/crash_handler.c PROPERTIES
+set_source_files_properties(src/PC/qcommon/crash_handler.c src/PC/qcommon/common.c PROPERTIES
   COMPILE_DEFINITIONS "COD2_GIT_HASH=\"${COD2_GIT_HASH}\"")
 
 cod2_plus_script()
@@ -793,7 +794,7 @@ if(NOT EXISTS ${GEN_DIR}/import_pointers_native.c)
 endif()
 set(GEN_C ${GEN_DIR}/data32.c ${GEN_DIR}/literals32.c ${GEN_DIR}/import_pointers_native.c)
 
-set_source_files_properties(src/PC/qcommon/crash_handler.c PROPERTIES
+set_source_files_properties(src/PC/qcommon/crash_handler.c src/PC/qcommon/common.c PROPERTIES
   COMPILE_DEFINITIONS "COD2_GIT_HASH=\"${COD2_GIT_HASH}\"")
 
 set(COD2_DED_GUARDED src/Mac/Main/mac_main.c src/PC/qcommon/common.c)

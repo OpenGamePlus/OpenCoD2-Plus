@@ -5,6 +5,12 @@ stage; never rewrite a past stage (correct it with a new one). Not a
 changelog: record what changed, why it mattered, what was rejected or left
 open. Template in [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md#memory-entry).
 
+## 2026-12-20 — first releases: AGPL-3.0, archives, version stamp
+
+- The maintainer licensed the whole project under AGPL-3.0 (`LICENSE`, gnu.org's text), the license of OpenCoD2-Plus Server's code it carries; the READMEs say so in every language.
+- `scripts/package_release.py` packs the Windows client (Plus), and the Windows and Linux dedicated servers as stock 1.3 so any 1.3 player can join; it writes the notices the binaries owe (MIT of yyjson and zk_libcod, Speex, IJG, SDL2, Mbed TLS). The `version` dvar and the crash report end in `git describe --tags`. Left out of v0.1.0: the Linux client (32-bit libraries and DXVK to ship), x64, MSVC, 1.0, web.
+- Open: archives are built locally, not by CI (debt); a bug report template asks for the `version` line and the crash files.
+
 ## 2026-11-28 — HTTP downloads through Microsoft's WinINet
 
 - Win64 and Win32 clients (353d167, `d3d9`) against `cod2_win32_ded.exe`, all on Windows, the HTTP server in WSL, by a scratch script with `www_download_test.py`'s checks: whole (5 to 8 s), `sv_wwwDlDisconnected 1`, cut at half and 404. In all 8 runs the 3 MB `.iwd` arrived byte for byte, the client joined and kept running.

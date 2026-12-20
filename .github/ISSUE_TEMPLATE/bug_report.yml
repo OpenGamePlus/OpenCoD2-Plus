@@ -1,0 +1,43 @@
+name: Bug report
+description: Something crashes, looks or plays differently from CoD2 1.3, or does not work.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The line the console command `version` prints, or the archive you downloaded.
+      placeholder: CoD2 MP 1.3 Plus build Dec 20 2026 win-x86 v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: binary
+    attributes:
+      label: What you ran
+      options:
+        - Windows client
+        - Windows dedicated server
+        - Linux dedicated server
+        - Linux client (built from source)
+        - Other build from source
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Windows or Linux version, GPU and driver; for the client, `r_gfxApi` (d3d9, d3d12, vulkan).
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: The map, the server (stock 1.3, 1.3 Plus, CoD2x, a mod) and the steps that lead to it.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Attach any `cod2_crash_*.txt` the game wrote, and the console log (`+set logfile 2` on the command line writes `qconsole_mp.log`). Remove your CD key and anything private first.

@@ -6,6 +6,9 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <time.h>
+#ifndef COD2_GIT_HASH  /* CMake passes git describe; other builds have no tag */
+#define COD2_GIT_HASH "unknown"
+#endif
 /* dvar globals */
 extern const dvar_t *loc_language;
 
@@ -2094,7 +2097,7 @@ void Com_Init_Try_Block_Function(char *commandLine)
     Cmd_AddCommand("writedefaults", Com_WriteDefaults_f);
 
     {
-        char *s = va("%s %s build %s %s", "CoD2 MP", COD2_VERSION_NAME, __DATE__, COD2_BUILD_ARCH);
+        char *s = va("%s %s build %s %s %s", "CoD2 MP", COD2_VERSION_NAME, __DATE__, COD2_BUILD_ARCH, COD2_GIT_HASH);
         version = Dvar_RegisterString("version", "", 0x1040);
         Dvar_SetString(version, s);
     }
