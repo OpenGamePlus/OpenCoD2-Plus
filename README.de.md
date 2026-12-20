@@ -4,11 +4,12 @@
 
 ![Status: in development](https://img.shields.io/badge/status-in%20development-orange)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/OpenGamePlus/OpenCoD2-Plus)](https://github.com/OpenGamePlus/OpenCoD2-Plus/releases/latest)
 ![Platforms: Linux | Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey)
 ![Architectures: x86 | x64](https://img.shields.io/badge/arch-x86%20%7C%20x64-lightgrey)
 ![CoD2 1.0 | 1.3 | 1.3 Plus](https://img.shields.io/badge/CoD2-1.0%20%7C%201.3%20%7C%201.3%20Plus-c9a458)
 [![Fork of opencod2/opencod2](https://img.shields.io/badge/fork%20of-opencod2%2Fopencod2-555)](https://github.com/opencod2/opencod2)
-[![Last commit](https://img.shields.io/github/last-commit/JotaJazz/OpenCoD2-Plus/dev)](https://github.com/JotaJazz/OpenCoD2-Plus/commits/dev)
+[![Last commit](https://img.shields.io/github/last-commit/OpenGamePlus/OpenCoD2-Plus/dev)](https://github.com/OpenGamePlus/OpenCoD2-Plus/commits/dev)
 [![Docs](https://img.shields.io/badge/docs-online-c9a458)](https://opengameplus.github.io/OpenCoD2-Plus/)
 
 [Español](README.es.md) · [English](README.md) · [Português](README.pt.md) · [Français](README.fr.md) · **Deutsch** · [Русский](README.ru.md)
@@ -41,7 +42,7 @@ Es ist ein Fork von [opencod2/opencod2](https://github.com/opencod2/opencod2), w
 - **Mit den originalen 1.3-Binärdateien abgeglichen**: Bewegungsvorhersage, das Zielen über Kimme und Korn, Effekte, Sounds, Rückstoß, Menüs und viele Korrekturen ([was sich geändert hat](docs/changes.md)).
 
 > [!NOTE]
-> **Noch in Entwicklung.** Rechnen Sie mit Fehlern und fehlenden Teilen, und melden Sie sie bitte in den [Issues](https://github.com/JotaJazz/OpenCoD2-Plus/issues).
+> **Noch in Entwicklung.** Rechnen Sie mit Fehlern und fehlenden Teilen, und melden Sie sie bitte in den [Issues](https://github.com/OpenGamePlus/OpenCoD2-Plus/issues).
 
 > [!IMPORTANT]
 > **Es sind keine Spielinhalte enthalten – bringen Sie Ihre eigenen Daten mit.** Dieses Repository enthält nur Quellcode: keine ausführbaren Dateien, Archive, Karten, Modelle, Texturen, Sounds oder Skripte. Um irgendetwas auszuführen, müssen Sie Datendateien aus einer Kopie des Spiels bereitstellen, die **Sie rechtmäßig besitzen**.

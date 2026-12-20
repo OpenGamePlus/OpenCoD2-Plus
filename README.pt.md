@@ -4,11 +4,12 @@
 
 ![Status: in development](https://img.shields.io/badge/status-in%20development-orange)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/OpenGamePlus/OpenCoD2-Plus)](https://github.com/OpenGamePlus/OpenCoD2-Plus/releases/latest)
 ![Platforms: Linux | Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey)
 ![Architectures: x86 | x64](https://img.shields.io/badge/arch-x86%20%7C%20x64-lightgrey)
 ![CoD2 1.0 | 1.3 | 1.3 Plus](https://img.shields.io/badge/CoD2-1.0%20%7C%201.3%20%7C%201.3%20Plus-c9a458)
 [![Fork of opencod2/opencod2](https://img.shields.io/badge/fork%20of-opencod2%2Fopencod2-555)](https://github.com/opencod2/opencod2)
-[![Last commit](https://img.shields.io/github/last-commit/JotaJazz/OpenCoD2-Plus/dev)](https://github.com/JotaJazz/OpenCoD2-Plus/commits/dev)
+[![Last commit](https://img.shields.io/github/last-commit/OpenGamePlus/OpenCoD2-Plus/dev)](https://github.com/OpenGamePlus/OpenCoD2-Plus/commits/dev)
 [![Docs](https://img.shields.io/badge/docs-online-c9a458)](https://opengameplus.github.io/OpenCoD2-Plus/)
 
 [Español](README.es.md) · [English](README.md) · **Português** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
@@ -41,7 +42,7 @@
 - **Verificado contra os binários originais da 1.3**: previsão de movimento, a mira ao apontar, efeitos, sons, recuo, menus e muitas correções ([o que mudou](docs/changes.md)).
 
 > [!NOTE]
-> **Ainda em desenvolvimento.** Espere falhas e partes em falta, e por favor reporte-as nas [issues](https://github.com/JotaJazz/OpenCoD2-Plus/issues).
+> **Ainda em desenvolvimento.** Espere falhas e partes em falta, e por favor reporte-as nas [issues](https://github.com/OpenGamePlus/OpenCoD2-Plus/issues).
 
 > [!IMPORTANT]
 > **Nenhum conteúdo do jogo está incluído — traga os seus próprios dados.** Este repositório contém apenas código-fonte: nenhum executável, arquivo, mapa, modelo, textura, som ou script. Para executar qualquer coisa, é preciso fornecer ficheiros de dados de uma cópia do jogo que **possua legalmente**.

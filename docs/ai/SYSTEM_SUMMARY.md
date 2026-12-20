@@ -53,7 +53,7 @@ cod2rad/             upstream tool (not built by default)
 | Sound | Our own SDL2 engine, `src/snd_sdl/`, behind the `AIL_*` calls, on Linux and Windows; `mss32.dll` is not used | [ADR 0012](../architecture/adr/0012-sound-engine-behind-the-ail-calls.md), [../architecture/client.md](../architecture/client.md#sound) |
 | Online play | CD key auth, HTTP downloads (curl on Linux, WinINet on Windows), a signed Plus ID at connect (`fs_homepath/plusid.key`, not on the web) | 1.3 servers; prediction measured against 1.3 on a modded server; hostile input bounded ([../architecture/client.md](../architecture/client.md#what-a-server-cannot-do)) |
 | Docs site | GitHub Pages from `docs/Doxyfile`, built by `.github/workflows/pages.yml` on every push to main | <https://opengameplus.github.io/OpenCoD2-Plus/> |
-| Releases | `scripts/package_release.py`: Windows client, Windows and Linux stock 1.3 dedicated servers, under AGPL-3.0 (`LICENSE`) | [../development/building.md](../development/building.md#releases) |
+| Releases | v0.1.0 (2026-12-20) is the latest on GitHub; `scripts/package_release.py` builds the Windows client and the Windows and Linux stock 1.3 dedicated servers, under AGPL-3.0 (`LICENSE`) | [../development/building.md](../development/building.md#releases) |
 
 Open items: [../roadmap/debt.md](../roadmap/debt.md).
 

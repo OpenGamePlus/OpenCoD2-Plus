@@ -5,6 +5,12 @@ stage; never rewrite a past stage (correct it with a new one). Not a
 changelog: record what changed, why it mattered, what was rejected or left
 open. Template in [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md#memory-entry).
 
+## 2026-12-20 — v0.1.0 published
+
+- v0.1.0 tagged on `main` (`dev` and `main` fast-forwarded to it) and published on GitHub as the latest release, with the three archives and `SHA256SUMS`; the maintainer asked for the push and the release. The client's executable carries `v0.1.0` in its version string.
+- The packaged `cod2_lnxded` passed the smoke test but for the 5 Plus checks, which the stock 1.3 server fails by design (`build/check-linux-13`'s fails the same 5).
+- Open: the Windows client archive on real Windows (debt); the Linux client archive for v0.2.0.
+
 ## 2026-12-20 — first releases: AGPL-3.0, archives, version stamp
 
 - The maintainer licensed the whole project under AGPL-3.0 (`LICENSE`, gnu.org's text), the license of OpenCoD2-Plus Server's code it carries; the READMEs say so in every language.

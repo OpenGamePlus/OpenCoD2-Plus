@@ -4,11 +4,12 @@
 
 ![Status: in development](https://img.shields.io/badge/status-in%20development-orange)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/OpenGamePlus/OpenCoD2-Plus)](https://github.com/OpenGamePlus/OpenCoD2-Plus/releases/latest)
 ![Platforms: Linux | Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey)
 ![Architectures: x86 | x64](https://img.shields.io/badge/arch-x86%20%7C%20x64-lightgrey)
 ![CoD2 1.0 | 1.3 | 1.3 Plus](https://img.shields.io/badge/CoD2-1.0%20%7C%201.3%20%7C%201.3%20Plus-c9a458)
 [![Fork of opencod2/opencod2](https://img.shields.io/badge/fork%20of-opencod2%2Fopencod2-555)](https://github.com/opencod2/opencod2)
-[![Last commit](https://img.shields.io/github/last-commit/JotaJazz/OpenCoD2-Plus/dev)](https://github.com/JotaJazz/OpenCoD2-Plus/commits/dev)
+[![Last commit](https://img.shields.io/github/last-commit/OpenGamePlus/OpenCoD2-Plus/dev)](https://github.com/OpenGamePlus/OpenCoD2-Plus/commits/dev)
 [![Docs](https://img.shields.io/badge/docs-online-c9a458)](https://opengameplus.github.io/OpenCoD2-Plus/)
 
 [Español](README.es.md) · [English](README.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Русский**
@@ -41,7 +42,7 @@
 - **Проверено по оригинальным бинарным файлам 1.3**: предсказание движения, прицеливание, эффекты, звуки, отдача, меню и множество исправлений ([что изменилось](docs/changes.md)).
 
 > [!NOTE]
-> **Всё ещё в разработке.** Ожидайте ошибок и недостающих частей и, пожалуйста, сообщайте о них в [issues](https://github.com/JotaJazz/OpenCoD2-Plus/issues).
+> **Всё ещё в разработке.** Ожидайте ошибок и недостающих частей и, пожалуйста, сообщайте о них в [issues](https://github.com/OpenGamePlus/OpenCoD2-Plus/issues).
 
 > [!IMPORTANT]
 > **Игровой контент не включён — нужны собственные данные.** Этот репозиторий содержит только исходный код: никаких исполняемых файлов, архивов, карт, моделей, текстур, звуков или скриптов. Чтобы что-либо запустить, нужно предоставить файлы данных из копии игры, которой **вы законно владеете**.

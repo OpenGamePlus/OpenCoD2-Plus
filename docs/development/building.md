@@ -144,3 +144,16 @@ version is `git describe --tags --always`, so tag the commit first (`v0.1.0`);
 the same string ends the `version` dvar and the crash report's build line.
 The Windows executables import only system DLLs and load d3dx9 at run time.
 The archives are built locally: the client's static SDL2 is not in git.
+
+To publish one, on `main` with the release's commit:
+
+```sh
+git tag -a vX.Y.Z -m "OpenCoD2-Plus vX.Y.Z"
+python3 scripts/package_release.py
+git push origin dev main vX.Y.Z
+gh release create vX.Y.Z build/release/* --title "OpenCoD2-Plus vX.Y.Z" --notes-file NOTES.md
+```
+
+The notes list the archives, what each needs and the known issues (from
+[../roadmap/debt.md](../roadmap/debt.md)). v0.1.0, the first, was published
+on 2026-12-20.
