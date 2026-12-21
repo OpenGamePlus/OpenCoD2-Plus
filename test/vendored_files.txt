@@ -1,5 +1,5 @@
 # Files copied unchanged from CoD2rev-Plus (scripts/vendor_check.py)
-# revision: 21e37a0
+# revision: a806b7a
 scripts/smoke_test.py
 scripts/cod2client.py
 scripts/cod2snap.py

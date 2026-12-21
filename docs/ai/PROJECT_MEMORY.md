@@ -5,6 +5,11 @@ stage; never rewrite a past stage (correct it with a new one). Not a
 changelog: record what changed, why it mattered, what was rejected or left
 open. Template in [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md#memory-entry).
 
+## 2026-12-20 — OpenCoD2-Plus Server a806b7a: notices link OpenGamePlus
+
+- Brought the vendored files up to a806b7a: the server's outdated-client and Plus ID notices (`sv_client_mp.cpp`, `plusid.cpp`) link `OpenGamePlus/OpenCoD2-Plus/releases`, not the JotaJazz address that only redirects. The other commits since 21e37a0 (rc3's CI, docs, `plus.cfg`) touch no vendored path.
+- Already-released binaries (client v0.1.0, server v1.0.0-rc3) keep the old link until their next release.
+
 ## 2026-12-20 — v0.1.0 published
 
 - v0.1.0 tagged on `main` (`dev` and `main` fast-forwarded to it) and published on GitHub as the latest release, with the three archives and `SHA256SUMS`; the maintainer asked for the push and the release. The client's executable carries `v0.1.0` in its version string.
